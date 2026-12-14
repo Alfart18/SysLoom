@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, v2-sysloom]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install backend dependencies
+        run: npm install
+
+      - name: Verify backend syntax
+        run: |
+          node --check index.js
+          node --check bin/sysloom.js
+          node --check cli/menu.js
+          node --check server/index.js
+          node --check server/routes/api.js
+          for f in server/services/*.js; do node --check "$f"; done
+
+      - name: Install frontend dependencies
+        run: npm --prefix web install
+
+      - name: Build frontend (Vite)
+        run: npm run build:web
