@@ -27,6 +27,8 @@ jobs:
           node --check index.js
           node --check bin/sysloom.js
           node --check cli/menu.js
+          node --check desktop/main.js
+          node --check desktop/preload.js
           node --check server/index.js
           node --check server/routes/api.js
           for f in server/services/*.js; do node --check "$f"; done

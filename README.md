@@ -5,11 +5,12 @@
 **Suite Open Source todo-en-uno de diagnóstico de hardware/software, telemetría en tiempo real, control de procesos y puertos, auditoría de drivers y mantenimiento seguro del sistema.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge)](./LICENSE)
-[![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-10b981?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Windows Installer](https://img.shields.io/badge/Windows-Instalador_.exe-0ea5e9?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Alfart18/SysLoom/releases/latest)
+[![Electron](https://img.shields.io/badge/Desktop-Electron-47848f?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org/)
 [![React + Vite](https://img.shields.io/badge/UI-React%20%2B%20Vite-6366f1?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![CI](https://img.shields.io/github/actions/workflow/status/Alfart18/SysLoom/ci.yml?style=for-the-badge&label=CI)](./.github/workflows/ci.yml)
 
-**Web UI (Modo Claro & Oscuro) · API REST + SSE en Vivo · CLI Interactivo**
+**Aplicación de Escritorio (Windows .exe) · Web UI (Claro & Oscuro) · API REST + SSE · CLI Interactivo**
 
 </div>
 
@@ -31,39 +32,66 @@
 
 ---
 
-## Inicio rápido
+## Descarga e Instalación (Recomendado para PC)
+
+No necesitas instalar Node.js ni usar la consola para utilizar SysLoom en tu PC:
+
+1. Ve a la pestaña **[Releases de GitHub](https://github.com/Alfart18/SysLoom/releases/latest)**.
+2. Descarga la versión que prefieras para Windows (64-bit):
+   - **`SysLoom-Setup-x.x.x.exe`** — Instalador completo con acceso directo en el Escritorio y Menú Inicio.
+   - **`SysLoom-Portable-x.x.x.exe`** — Versión portátil lista para ejecutar sin instalar.
+3. Abre **SysLoom** y disfruta del diagnóstico en vivo en una ventana nativa de escritorio.
+
+---
+
+## Modo Desarrollador / Consola (Desde el código fuente)
 
 ### Requisitos
 - **Node.js 18+** (recomendado 20 o superior)
 - Windows 10/11 (soporte completo incluyendo Registro, WMI, Winget y Windows Update), Linux o macOS (soporte de diagnóstico y telemetría)
 
-### Instalación y ejecución en 3 pasos
+### Instalación y ejecución
 
 ```bash
 # 1. Clonar el repositorio
 git clone https://github.com/Alfart18/SysLoom.git
 cd SysLoom
 
-# 2. Instalar dependencias (backend + frontend) y compilar la interfaz web
+# 2. Instalar dependencias (backend + frontend + Electron) y compilar la interfaz web
 npm run install:all
 npm run build:web
 
-# 3. Iniciar SysLoom (Web UI + API + SSE en un solo puerto)
+# 3. Abrir como aplicación de escritorio (Electron)
+npm run desktop:dev
+
+# O iniciar el servidor web + API (abre el navegador automáticamente y busca un puerto libre si el 3000 está ocupado)
 npm start
 ```
 
-Abre **http://127.0.0.1:3000** en tu navegador.
+### Generar instalador de Windows (.exe) localmente
+
+```bash
+npm run desktop:build
+```
+
+Los instaladores (`SysLoom-Setup-*.exe` y `SysLoom-Portable-*.exe`) se generarán en la carpeta `release/`.
 
 ---
 
 ## Comandos disponibles
 
 ```bash
-# Iniciar servidor unificado (Web UI + API + Telemetría en vivo)
+# Abrir aplicación de escritorio (Electron)
+npm run desktop:dev
+
+# Compilar instalador .exe y versión portable para Windows
+npm run desktop:build
+
+# Iniciar servidor unificado (Web UI + API + Telemetría en vivo + apertura automática de navegador)
 npm start
 
-# Iniciar en otro puerto
-node bin/sysloom.js --web --port 4000
+# Iniciar sin abrir el navegador o en un puerto específico
+node bin/sysloom.js --web --port 4000 --no-open
 
 # Abrir menú interactivo en consola (CLI)
 npm run cli
@@ -86,8 +114,13 @@ npm run dev:web   # Frontend Vite en http://localhost:5173 (con proxy a /api)
 SysLoom/
 ├── bin/
 │   └── sysloom.js              # Punto de entrada unificado (--web, --cli, --export)
+├── build/
+│   └── icon.png                # Icono de la aplicación de escritorio
 ├── cli/
 │   └── menu.js                 # Menú interactivo en consola
+├── desktop/
+│   ├── main.js                 # Proceso principal Electron (ventana nativa + servidor embebido)
+│   └── preload.js              # Bridge seguro entre Electron y la interfaz web
 ├── server/
 │   ├── index.js                # Servidor Express (API + SSE + Frontend estático)
 │   ├── routes/

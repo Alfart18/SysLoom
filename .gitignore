@@ -5,6 +5,7 @@ web/node_modules/
 # Build outputs
 dist/
 web/dist/
+release/
 
 # Logs & OS files
 *.log

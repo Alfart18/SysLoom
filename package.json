@@ -1,7 +1,7 @@
 {
   "name": "sysloom",
-  "version": "2.1.0",
-  "description": "SysLoom — Suite Open Source de diagnóstico de hardware/software, telemetría en vivo, control de procesos/puertos, drivers, limpieza segura y reportes (Web UI + API + CLI).",
+  "version": "2.2.0",
+  "description": "Suite Open Source de diagnóstico de PC, telemetría en vivo, control de procesos/puertos, drivers y limpieza segura (App de Escritorio + Web UI + CLI + API).",
   "main": "index.js",
   "bin": {
     "sysloom": "./bin/sysloom.js"
@@ -15,18 +15,27 @@
     "build:web": "npm --prefix web run build",
     "dev:api": "node server/index.js",
     "dev:web": "npm --prefix web run dev",
+    "desktop:dev": "electron desktop/main.js",
+    "desktop:dir": "npm run build:web && electron-builder --win --dir",
+    "desktop:build": "npm run build:web && electron-builder --win",
     "install:all": "npm install && npm --prefix web install"
   },
   "keywords": [
     "sysloom",
-    "hardware",
-    "software",
+    "windows",
+    "hardware-diagnostics",
     "system-monitor",
-    "diagnostics",
+    "telemetry",
+    "pc-cleaner",
+    "electron",
     "cli",
-    "inventory",
     "open-source"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Alfart18/SysLoom.git"
+  },
+  "homepage": "https://github.com/Alfart18/SysLoom#readme",
   "author": "Arnold Alfaro (Alfart18)",
   "license": "MIT",
   "dependencies": {
@@ -35,7 +44,61 @@
     "express": "^4.21.2",
     "systeminformation": "^5.23.5"
   },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "build": {
+    "appId": "com.alfart18.sysloom",
+    "productName": "SysLoom",
+    "copyright": "Copyright © 2026 Arnold Alfaro (Alfart18)",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "extraMetadata": {
+      "main": "desktop/main.js"
+    },
+    "files": [
+      "desktop/**/*",
+      "server/**/*",
+      "web/dist/**/*",
+      "build/icon.*",
+      "package.json",
+      "LICENSE"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SysLoom",
+      "artifactName": "SysLoom-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "SysLoom-Portable-${version}.${ext}"
+    }
   }
 }

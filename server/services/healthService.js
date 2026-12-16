@@ -5,12 +5,17 @@ const systemService = require('./systemService');
 const programsService = require('./programsService');
 const startupService = require('./startupService');
 
-const SNAPSHOTS_DIR = path.join(__dirname, '..', '..', 'data', 'snapshots');
+function getSnapshotsDir() {
+  const baseDir = process.env.SYSLOOM_DATA_DIR || path.join(__dirname, '..', '..', 'data');
+  return path.join(baseDir, 'snapshots');
+}
 
 function ensureSnapshotsDir() {
-  if (!fs.existsSync(SNAPSHOTS_DIR)) {
-    fs.mkdirSync(SNAPSHOTS_DIR, { recursive: true });
+  const dir = getSnapshotsDir();
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
   }
+  return dir;
 }
 
 async function getHealthReport() {
@@ -191,12 +196,12 @@ async function getHealthReport() {
 }
 
 function listSnapshots() {
-  ensureSnapshotsDir();
-  const files = fs.readdirSync(SNAPSHOTS_DIR).filter((f) => f.endsWith('.json'));
+  const snapshotsDir = ensureSnapshotsDir();
+  const files = fs.readdirSync(snapshotsDir).filter((f) => f.endsWith('.json'));
   const items = [];
   for (const file of files) {
     try {
-      const data = JSON.parse(fs.readFileSync(path.join(SNAPSHOTS_DIR, file), 'utf8'));
+      const data = JSON.parse(fs.readFileSync(path.join(snapshotsDir, file), 'utf8'));
       items.push(data);
     } catch {
       // Ignorar corruptos
@@ -240,7 +245,8 @@ async function createSnapshot(label = '') {
     },
   };
 
-  fs.writeFileSync(path.join(SNAPSHOTS_DIR, `${id}.json`), JSON.stringify(snapshot, null, 2), 'utf8');
+  const snapshotsDir = ensureSnapshotsDir();
+  fs.writeFileSync(path.join(snapshotsDir, `${id}.json`), JSON.stringify(snapshot, null, 2), 'utf8');
   return snapshot;
 }
 
@@ -250,7 +256,7 @@ function deleteSnapshot(id) {
     err.status = 400;
     throw err;
   }
-  const filePath = path.join(SNAPSHOTS_DIR, `${id}.json`);
+  const filePath = path.join(getSnapshotsDir(), `${id}.json`);
   if (!fs.existsSync(filePath)) {
     const err = new Error('Snapshot no encontrado.');
     err.status = 404;

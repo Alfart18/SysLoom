@@ -1,17 +1,34 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
+const { spawn } = require('child_process');
 const { startServer } = require('../server');
 const { runInteractiveCli } = require('../cli/menu');
 const { generateReport } = require('../server/services/reportService');
+const pkg = require('../package.json');
+
+function openBrowser(url) {
+  try {
+    if (process.platform === 'win32') {
+      spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore' }).unref();
+    } else if (process.platform === 'darwin') {
+      spawn('open', [url], { detached: true, stdio: 'ignore' }).unref();
+    } else {
+      spawn('xdg-open', [url], { detached: true, stdio: 'ignore' }).unref();
+    }
+  } catch {
+    // Si falla la apertura automática, la URL ya está impresa en consola.
+  }
+}
 
 function printHelp() {
   console.log(`
-SysLoom v2.1.0 — Suite de Diagnóstico, Telemetría en Vivo y Mantenimiento del Sistema
+SysLoom v${pkg.version} — Suite de Diagnóstico, Telemetría en Vivo y Mantenimiento del Sistema
 
 Uso:
-  sysloom                       Inicia la interfaz web y la API en http://127.0.0.1:3000
-  sysloom --web [--port 3000]   Inicia el servidor web + API en el puerto indicado
+  sysloom                       Inicia la interfaz web y abre el navegador automáticamente
+  sysloom --web [--port 3000]   Inicia el servidor web + API en el puerto indicado (o siguiente libre)
+  sysloom --no-open             Inicia el servidor sin abrir el navegador automáticamente
   sysloom --cli                 Abre el menú interactivo en consola
   sysloom --export <fmt>        Exporta un reporte completo (fmt: json | csv | md)
   sysloom --help                Muestra esta ayuda
@@ -52,8 +69,12 @@ async function main() {
   const portIdx = args.indexOf('--port');
   const port = portIdx !== -1 && args[portIdx + 1] ? Number(args[portIdx + 1]) : Number(process.env.PORT) || 3000;
   const host = process.env.HOST || '127.0.0.1';
+  const shouldOpen = !args.includes('--no-open');
 
-  await startServer({ port, host });
+  const { url } = await startServer({ port, host });
+  if (shouldOpen) {
+    openBrowser(url);
+  }
 }
 
 main().catch((err) => {
