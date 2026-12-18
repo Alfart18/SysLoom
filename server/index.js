@@ -51,6 +51,13 @@ function createApp({ webDistDir } = {}) {
     });
   }
 
+  app.use((req, res) => {
+    res.status(404).json({
+      error: 'Endpoint no encontrado',
+      path: req.originalUrl,
+    });
+  });
+
   return app;
 }
 
