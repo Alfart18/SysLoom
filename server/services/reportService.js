@@ -1,5 +1,15 @@
-const { getFullInventory } = require('./systemService');
+const {
+  getFullInventory,
+  getSistema,
+  getProcesador,
+  getRam,
+  getGraficos,
+  getDisco,
+  getPlaca,
+  getBios,
+} = require('./systemService');
 const { getInstalledApps } = require('./programsService');
+const pkg = require('../../package.json');
 
 function escapeCsv(val) {
   const s = val === null || val === undefined ? '' : String(val);
@@ -273,4 +283,157 @@ async function generateReport(format = 'json') {
   };
 }
 
-module.exports = { generateReport };
+function isUsefulValue(val) {
+  if (val === null || val === undefined) return false;
+  const s = String(val).trim();
+  if (!s) return false;
+  const lower = s.toLowerCase();
+  return (
+    lower !== 'n/d' &&
+    lower !== 'no disponible' &&
+    lower !== 'unknown' &&
+    lower !== 'to be filled by o.e.m.' &&
+    lower !== 'default string'
+  );
+}
+
+function joinUniqueParts(parts, sep = ' ') {
+  const result = [];
+  for (const part of parts) {
+    if (!isUsefulValue(part)) continue;
+    const trimmed = String(part).trim();
+    const alreadyCovered = result.some((existing) =>
+      existing.toLowerCase().includes(trimmed.toLowerCase())
+    );
+    if (!alreadyCovered) {
+      result.push(trimmed);
+    }
+  }
+  return result.join(sep);
+}
+
+/**
+ * Genera una tarjeta compacta de especificaciones en Markdown pensada para compartir
+ * en GitHub Issues, Reddit, Discord o soporte técnico (sin datos privados como series o IPs).
+ */
+async function generateSpecCardMarkdown() {
+  const [sistemaRes, cpuRes, ramRes, gpuRes, discoRes, placaRes, biosRes] =
+    await Promise.allSettled([
+      getSistema(false),
+      getProcesador(false),
+      getRam(false),
+      getGraficos(false),
+      getDisco(false),
+      getPlaca(false),
+      getBios(false),
+    ]);
+
+  const sistema = sistemaRes.status === 'fulfilled' ? sistemaRes.value : null;
+  const cpu = cpuRes.status === 'fulfilled' ? cpuRes.value : null;
+  const ram = ramRes.status === 'fulfilled' ? ramRes.value : null;
+  const gpu = gpuRes.status === 'fulfilled' ? gpuRes.value : null;
+  const disco = discoRes.status === 'fulfilled' ? discoRes.value : null;
+  const placa = placaRes.status === 'fulfilled' ? placaRes.value : null;
+  const bios = biosRes.status === 'fulfilled' ? biosRes.value : null;
+
+  const lines = ['### System Specifications', ''];
+
+  // OS
+  const osMain = joinUniqueParts([
+    sistema?.Distribucion || sistema?.Sistema_Operativo,
+    sistema?.Version,
+  ]);
+  const osMeta = [
+    isUsefulValue(sistema?.Arquitectura) ? sistema.Arquitectura : null,
+    isUsefulValue(sistema?.Build) ? `Build ${sistema.Build}` : null,
+  ].filter(Boolean);
+  const osLine = osMain
+    ? `${osMain}${osMeta.length ? ` (${osMeta.join(', ')})` : ''}`
+    : 'N/D';
+  lines.push(`- **OS:** ${osLine}`);
+
+  // CPU
+  const cpuName = joinUniqueParts([cpu?.Fabricante, cpu?.Marca]);
+  const cpuDetails = [];
+  if (cpu?.Nucleos_Fisicos || cpu?.Nucleos) {
+    const cores = cpu.Nucleos_Fisicos && cpu.Nucleos
+      ? `${cpu.Nucleos_Fisicos}C / ${cpu.Nucleos}T`
+      : `${cpu.Nucleos || cpu.Nucleos_Fisicos}T`;
+    cpuDetails.push(cores);
+  }
+  if (isUsefulValue(cpu?.Velocidad)) {
+    cpuDetails.push(`@ ${cpu.Velocidad}`);
+  }
+  const cpuLine = cpuName
+    ? `${cpuName}${cpuDetails.length ? ` (${cpuDetails.join(' ')})` : ''}`
+    : 'N/D';
+  lines.push(`- **CPU:** ${cpuLine}`);
+
+  // GPU
+  const controllers = Array.isArray(gpu?.controladores) ? gpu.controladores : [];
+  const gpuEntries = controllers
+    .map((c) => {
+      const name = joinUniqueParts([c.Marca, c.Modelo]);
+      if (!name) return null;
+      return isUsefulValue(c.VRAM) ? `${name} (${c.VRAM})` : name;
+    })
+    .filter(Boolean);
+  lines.push(`- **GPU:** ${gpuEntries.length ? gpuEntries.join(' + ') : 'N/D'}`);
+
+  // RAM
+  const ramTotal = isUsefulValue(ram?.resumen?.Memoria_Total) ? ram.resumen.Memoria_Total : null;
+  const ramModules = Array.isArray(ram?.modulos) ? ram.modulos : [];
+  const ramExtra = [];
+  if (ramModules.length > 0) {
+    const firstType = ramModules.find((m) => isUsefulValue(m.Tipo))?.Tipo;
+    const firstSpeed = ramModules.find((m) => isUsefulValue(m.Velocidad))?.Velocidad;
+    const modDesc = [
+      `${ramModules.length}×`,
+      isUsefulValue(ramModules[0]?.Capacidad) ? ramModules[0].Capacidad : null,
+      firstType || null,
+      firstSpeed ? `@ ${firstSpeed}` : null,
+    ]
+      .filter(Boolean)
+      .join(' ');
+    if (modDesc) ramExtra.push(modDesc);
+  }
+  const ramLine = ramTotal
+    ? `${ramTotal}${ramExtra.length ? ` (${ramExtra.join(', ')})` : ''}`
+    : 'N/D';
+  lines.push(`- **RAM:** ${ramLine}`);
+
+  // Storage
+  const physicalDisks = Array.isArray(disco?.fisicos) ? disco.fisicos : [];
+  const diskEntries = physicalDisks
+    .map((d) => {
+      const model = joinUniqueParts([d.Modelo]) || joinUniqueParts([d.Marca, d.Tipo]);
+      const meta = [
+        isUsefulValue(d.Capacidad) ? d.Capacidad : null,
+        isUsefulValue(d.Interfaz) ? d.Interfaz : isUsefulValue(d.Tipo) ? d.Tipo : null,
+      ].filter(Boolean);
+      if (!model && !meta.length) return null;
+      return model
+        ? `${model}${meta.length ? ` (${meta.join(' ')})` : ''}`
+        : meta.join(' ');
+    })
+    .filter(Boolean);
+  lines.push(`- **Storage:** ${diskEntries.length ? diskEntries.join(' · ') : 'N/D'}`);
+
+  // Motherboard
+  const boardName =
+    joinUniqueParts([placa?.Marca, placa?.Modelo]) ||
+    joinUniqueParts([placa?.Fabricante_Equipo, placa?.Modelo_Equipo]);
+  lines.push(`- **Motherboard:** ${boardName || 'N/D'}`);
+
+  // BIOS
+  const biosName = joinUniqueParts([bios?.Marca, bios?.Version]);
+  const biosDate = isUsefulValue(bios?.Fecha_Lanzamiento) ? ` (${bios.Fecha_Lanzamiento})` : '';
+  lines.push(`- **BIOS:** ${biosName ? `${biosName}${biosDate}` : 'N/D'}`);
+
+  lines.push('');
+  lines.push(`*Generated with [SysLoom](https://github.com/Alfart18/SysLoom) v${pkg.version}*`);
+
+  return lines.join('\n');
+}
+
+module.exports = { generateReport, generateSpecCardMarkdown };

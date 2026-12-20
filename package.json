@@ -1,6 +1,6 @@
 {
   "name": "sysloom",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Suite Open Source de diagnóstico de PC, telemetría en vivo, control de procesos/puertos, drivers y limpieza segura (App de Escritorio + Web UI + CLI + API).",
   "main": "index.js",
   "bin": {

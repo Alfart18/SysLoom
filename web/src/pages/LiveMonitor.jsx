@@ -140,7 +140,7 @@ export default function LiveMonitor({ live }) {
                   <Cpu size={19} />
                 </div>
               </div>
-              <LiveChart data={history.cpu} maxValue={100} color="#3b82f6" height={60} />
+              <LiveChart data={history.cpu} maxValue={100} color="var(--chart-primary)" height={60} />
               <div className="kpi-meta tabular">
                 Usuario {latest.cpu.user}% · Sistema {latest.cpu.system}%
               </div>
@@ -156,7 +156,7 @@ export default function LiveMonitor({ live }) {
                   <MemoryStick size={19} />
                 </div>
               </div>
-              <LiveChart data={history.memory} maxValue={100} color="#10b981" height={60} />
+              <LiveChart data={history.memory} maxValue={100} color="var(--chart-secondary)" height={60} />
               <div className="kpi-meta tabular">
                 {latest.memory.usedGB} GB de {latest.memory.totalGB} GB
               </div>
@@ -172,7 +172,7 @@ export default function LiveMonitor({ live }) {
                   <ArrowDownUp size={19} />
                 </div>
               </div>
-              <LiveChart data={history.netRx} maxValue={100} color="#8b5cf6" height={60} />
+              <LiveChart data={history.netRx} maxValue={100} color="var(--chart-tertiary)" height={60} />
               <div className="kpi-meta tabular">
                 Bajada {latest.network.rxKBps} KB/s · Subida {latest.network.txKBps} KB/s
               </div>

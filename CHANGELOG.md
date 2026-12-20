@@ -1,0 +1,47 @@
+# Changelog
+
+All notable changes to **SysLoom** are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [2.3.0] - 2026-12-19
+
+### Added
+- **Electron System Tray Support:** Minimize SysLoom to the Windows System Tray for instant one-click access and clean background telemetry without cluttering the taskbar.
+- **1-Click Copy Markdown Spec Card (`GET /api/spec-card`):** Generate and copy a structured Markdown hardware and OS summary directly from the Dashboard for GitHub issues, bug reports, and support requests.
+- **Large Files Analyzer (`GET /api/cleaner/large-files` & `POST /api/cleaner/reveal`):** Discover the heaviest files consuming disk space via `diskAnalyzerService.js` and safely reveal validated entries in the native file explorer.
+- **Bilingual UI (English / Spanish):** Added live language switching powered by `web/src/i18n/LanguageContext.jsx`.
+- **Update Checker (`GET /api/update-check`):** Added `updateService.js` to check GitHub Releases for newer versions of SysLoom without intrusive background tracking.
+- **Global GitHub Documentation:** Added English-first [README.md](./README.md), complete Spanish mirror [README.es.md](./README.es.md), screenshot previews, and this [CHANGELOG.md](./CHANGELOG.md).
+
+### Changed
+- **Sober Technical Light & Dark UI Redesign:** Overhauled the visual design system (`web/src/styles/theme.css`) with a restrained, high-contrast technical palette, sharper hierarchy, and cleaner data presentation—eliminating noisy rainbow gradients.
+- **Storage Suite Workflow:** Integrated the Large Files Analyzer alongside the allowlisted Safe Storage Cleaner for a unified disk management experience.
+
+### Fixed
+- **Structured JSON 404 Handler:** Unknown `/api/*` endpoints now return a clean JSON `404` response instead of falling through to the static HTML frontend handler.
+
+---
+
+## [2.2.0] - 2026-12-15
+
+### Added
+- **Native Electron Desktop Application:** Added `desktop/main.js` and `desktop/preload.js` bundling the Express backend and React UI into a standalone desktop app.
+- **Windows Installers & Portable Builds:** Configured `electron-builder` to produce `SysLoom-Setup-x.x.x.exe` (NSIS installer) and `SysLoom-Portable-x.x.x.exe` (standalone portable binary).
+- **Automatic Free-Port Discovery:** Automatically selects an available local port if port `3000` is already occupied.
+- **GitHub Actions Release Workflow:** Automated CI checks and Windows release asset publishing on GitHub Releases.
+
+---
+
+## [2.1.0] - 2026-12-14
+
+### Added
+- **Unified SysLoom Architecture:** Consolidated the original `Datos_DS_Consola`, `API_Datos_DS`, and `React_DS_Datos` repositories into a single unified Open Source suite (Web UI + REST API + SSE + CLI).
+- **Live Telemetry & 12 Diagnostic Modules:** Added real-time Server-Sent Events (`/api/live`) and cached diagnostics for CPU, RAM, Storage, Motherboard, GPU, BIOS/UEFI, USB, OS, Network, and Wi-Fi.
+- **System Maintenance Suite:** Added Process & Open Port control, Installed Programs & Dev Runtimes manager, WMI Driver audit with Winget updates, Startup App manager, allowlisted Safe Storage Cleaner, 0–100 Health Score with comparable Snapshots, multi-format reports (PDF, CSV, JSON, Markdown), and an interactive CLI.
+
+[2.3.0]: https://github.com/Alfart18/SysLoom/compare/v2.2.0...v2.3.0
+[2.2.0]: https://github.com/Alfart18/SysLoom/compare/v2.1.0...v2.2.0
+[2.1.0]: https://github.com/Alfart18/SysLoom/releases/tag/v2.1.0

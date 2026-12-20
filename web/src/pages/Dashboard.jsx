@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Cpu,
@@ -20,33 +20,66 @@ import {
   Wrench,
   Rocket,
   Sparkles,
+  Copy,
+  Check,
 } from 'lucide-react';
 import LiveChart from '../components/LiveChart';
 import DonutGauge from '../components/DonutGauge';
+import { useLanguage } from '../i18n/LanguageContext';
 
-const QUICK_MODULES = [
-  { to: '/salud', name: 'Salud y Snapshots', desc: 'Score, alertas y PDF', icon: HeartPulse, tone: 'mint' },
-  { to: '/procesos', name: 'Procesos y Puertos', desc: 'Detener, reiniciar y puertos', icon: Activity, tone: 'blue' },
-  { to: '/controladores', name: 'Drivers y Updates', desc: 'Controladores y Winget', icon: Wrench, tone: 'violet' },
-  { to: '/limpiador', name: 'Limpiador Seguro', desc: 'Temporales y cachés', icon: Sparkles, tone: 'amber' },
-  { to: '/inicio', name: 'Apps de Inicio', desc: 'Acelerar arranque', icon: Rocket, tone: 'coral' },
-  { to: '/programas', name: 'Programas', desc: 'Apps y desinstalador', icon: Package, tone: 'coral' },
-  { to: '/cpu', name: 'Procesador', desc: 'Núcleos y frecuencia', icon: Cpu, tone: 'blue' },
-  { to: '/ram', name: 'Memoria RAM', desc: 'Uso y módulos físicos', icon: MemoryStick, tone: 'mint' },
-  { to: '/disco', name: 'Almacenamiento', desc: 'SSD/HDD y particiones', icon: HardDrive, tone: 'violet' },
-  { to: '/graficos', name: 'Gráficos', desc: 'GPU y monitores', icon: Monitor, tone: 'violet' },
-  { to: '/placa', name: 'Placa Madre', desc: 'Baseboard y equipo', icon: CircuitBoard, tone: 'amber' },
-  { to: '/sistema', name: 'Sistema', desc: 'SO, kernel y host', icon: Laptop, tone: 'mint' },
-  { to: '/red', name: 'Red', desc: 'Adaptadores e IPs', icon: Network, tone: 'blue' },
-  { to: '/wifi', name: 'Wi-Fi', desc: 'Redes y señal', icon: Wifi, tone: 'mint' },
-  { to: '/bios', name: 'BIOS / UEFI', desc: 'Versión de firmware', icon: ShieldCheck, tone: 'amber' },
-  { to: '/usb', name: 'USB', desc: 'Puertos y periféricos', icon: Usb, tone: 'coral' },
+const QUICK_MODULE_DEFS = [
+  { to: '/salud', key: 'health', icon: HeartPulse },
+  { to: '/procesos', key: 'processes', icon: Activity },
+  { to: '/controladores', key: 'drivers', icon: Wrench },
+  { to: '/limpiador', key: 'cleaner', icon: Sparkles },
+  { to: '/inicio', key: 'startup', icon: Rocket },
+  { to: '/programas', key: 'programs', icon: Package },
+  { to: '/cpu', key: 'cpu', icon: Cpu },
+  { to: '/ram', key: 'ram', icon: MemoryStick },
+  { to: '/disco', key: 'disk', icon: HardDrive },
+  { to: '/graficos', key: 'graphics', icon: Monitor },
+  { to: '/placa', key: 'board', icon: CircuitBoard },
+  { to: '/sistema', key: 'os', icon: Laptop },
+  { to: '/red', key: 'network', icon: Network },
+  { to: '/wifi', key: 'wifi', icon: Wifi },
+  { to: '/bios', key: 'bios', icon: ShieldCheck },
+  { to: '/usb', key: 'usb', icon: Usb },
 ];
+
+async function copyTextWithFallback(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to legacy textarea copy
+    }
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.top = '-9999px';
+  textarea.style.left = '-9999px';
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } finally {
+    textarea.remove();
+  }
+  return ok;
+}
 
 export default function Dashboard({ live }) {
   const { latest, history } = live;
+  const { lang, t } = useLanguage();
   const [exporting, setExporting] = useState(null);
+  const [copyState, setCopyState] = useState('idle'); // 'idle' | 'copying' | 'copied'
   const [profile, setProfile] = useState(null);
+  const copyTimerRef = useRef(null);
 
   useEffect(() => {
     let active = true;
@@ -62,6 +95,7 @@ export default function Dashboard({ live }) {
       .catch(() => {});
     return () => {
       active = false;
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     };
   }, []);
 
@@ -73,7 +107,7 @@ export default function Dashboard({ live }) {
     setExporting(format);
     try {
       const res = await fetch(`/api/report?format=${format}`);
-      if (!res.ok) throw new Error('Error generando reporte');
+      if (!res.ok) throw new Error(t.dashboard.exportError);
       const blob = await res.blob();
       const cd = res.headers.get('Content-Disposition') || '';
       const match = cd.match(/filename="([^"]+)"/);
@@ -88,32 +122,72 @@ export default function Dashboard({ live }) {
       a.remove();
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      alert(err.message || 'No se pudo descargar el reporte.');
+      alert(err.message || t.dashboard.exportError);
     } finally {
       setExporting(null);
     }
   };
 
-  const todayFormatted = new Date().toLocaleDateString('es-ES', {
+  const handleCopySpecCard = async () => {
+    if (copyState === 'copying') return;
+    setCopyState('copying');
+    try {
+      const res = await fetch('/api/spec-card');
+      if (!res.ok) throw new Error(t.dashboard.copySpecError);
+      const data = await res.json();
+      const markdown = data?.markdown || '';
+      if (!markdown) throw new Error(t.dashboard.copySpecError);
+
+      const copied = await copyTextWithFallback(markdown);
+      if (!copied) throw new Error(t.dashboard.copySpecError);
+
+      setCopyState('copied');
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopyState('idle'), 2500);
+    } catch (err) {
+      setCopyState('idle');
+      alert(err.message || t.dashboard.copySpecError);
+    }
+  };
+
+  const todayFormatted = new Date().toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   });
+
+  const healthScore = profile?.health?.score;
+  const healthPillTone =
+    healthScore == null ? '' : healthScore >= 85 ? 'mint' : healthScore >= 65 ? 'amber' : 'coral';
 
   return (
     <div>
       <div className="page-head">
         <div>
           <h1 className="page-title">
-            {profile?.sistema?.Host_name || 'Resumen del Equipo'}
+            {profile?.sistema?.Host_name || t.dashboard.fallbackTitle}
           </h1>
           <p className="page-subtitle">
-            {todayFormatted} · Diagnóstico, mantenimiento y telemetría local
+            {todayFormatted} · {t.dashboard.subtitleSuffix}
           </p>
         </div>
 
         <div className="page-actions">
-          <div className="segmented" aria-label="Exportar reporte">
+          <button
+            type="button"
+            className={`btn btn-secondary ${copyState === 'copied' ? 'copied' : ''}`}
+            disabled={copyState === 'copying'}
+            onClick={handleCopySpecCard}
+          >
+            {copyState === 'copied' ? <Check size={14} /> : <Copy size={14} />}
+            {copyState === 'copied'
+              ? t.dashboard.copiedSpec
+              : copyState === 'copying'
+              ? t.dashboard.copyingSpec
+              : t.dashboard.copySpec}
+          </button>
+
+          <div className="segmented" aria-label={t.dashboard.exportAria}>
             <button
               type="button"
               className="segmented-btn active"
@@ -151,76 +225,76 @@ export default function Dashboard({ live }) {
         </div>
       </div>
 
-      {/* KPIs en tiempo real */}
+      {/* Real-time KPIs */}
       <section className="kpi-grid">
         <div className="card kpi-card">
           <div className="kpi-top">
             <div>
-              <div className="kpi-label">Carga de CPU</div>
+              <div className="kpi-label">{t.dashboard.kpiCpuLabel}</div>
               <div className="kpi-value tabular">
                 {latest ? `${latest.cpu.total}%` : '—'}
               </div>
             </div>
-            <div className="kpi-icon-pill blue">
-              <Cpu size={19} />
+            <div className="kpi-icon-pill">
+              <Cpu size={18} strokeWidth={1.9} />
             </div>
           </div>
-          <LiveChart data={history.cpu} maxValue={100} color="#3b82f6" />
+          <LiveChart data={history.cpu} maxValue={100} color="var(--chart-primary)" />
           <div className="kpi-meta tabular">
             {latest
-              ? `Usuario ${latest.cpu.user}% · Sistema ${latest.cpu.system}% · ${latest.cpu.cores.length} hilos`
-              : 'Conectando sensor de CPU...'}
+              ? t.dashboard.kpiCpuMeta(latest.cpu.user, latest.cpu.system, latest.cpu.cores.length)
+              : t.dashboard.kpiCpuConnecting}
           </div>
         </div>
 
         <div className="card kpi-card">
           <div className="kpi-top">
             <div>
-              <div className="kpi-label">Memoria RAM</div>
+              <div className="kpi-label">{t.dashboard.kpiRamLabel}</div>
               <div className="kpi-value tabular">
                 {latest ? `${latest.memory.percent}%` : '—'}
               </div>
             </div>
-            <div className="kpi-icon-pill mint">
-              <MemoryStick size={19} />
+            <div className="kpi-icon-pill">
+              <MemoryStick size={18} strokeWidth={1.9} />
             </div>
           </div>
-          <LiveChart data={history.memory} maxValue={100} color="#10b981" />
+          <LiveChart data={history.memory} maxValue={100} color="var(--chart-secondary)" />
           <div className="kpi-meta tabular">
             {latest
-              ? `${latest.memory.usedGB} GB usados de ${latest.memory.totalGB} GB`
-              : 'Leyendo memoria disponible...'}
+              ? t.dashboard.kpiRamMeta(latest.memory.usedGB, latest.memory.totalGB)
+              : t.dashboard.kpiRamConnecting}
           </div>
         </div>
 
         <div className="card kpi-card">
           <div className="kpi-top">
             <div>
-              <div className="kpi-label">Tráfico de Red</div>
+              <div className="kpi-label">{t.dashboard.kpiNetLabel}</div>
               <div className="kpi-value tabular">
                 {latest ? `${latest.network.rxKBps} KB/s` : '—'}
               </div>
             </div>
-            <div className="kpi-icon-pill violet">
-              <ArrowDownUp size={19} />
+            <div className="kpi-icon-pill">
+              <ArrowDownUp size={18} strokeWidth={1.9} />
             </div>
           </div>
-          <LiveChart data={history.netRx} maxValue={100} color="#8b5cf6" />
+          <LiveChart data={history.netRx} maxValue={100} color="var(--chart-tertiary)" />
           <div className="kpi-meta tabular">
             {latest
-              ? `Descarga ${latest.network.rxKBps} KB/s · Subida ${latest.network.txKBps} KB/s`
-              : 'Esperando adaptadores de red...'}
+              ? t.dashboard.kpiNetMeta(latest.network.rxKBps, latest.network.txKBps)
+              : t.dashboard.kpiNetConnecting}
           </div>
         </div>
       </section>
 
-      {/* Perfil del equipo + Salud y Estado */}
+      {/* System Profile + Real-Time Status */}
       <section className="dashboard-split">
         <div className="card">
           <div className="card-head">
-            <h2 className="card-title">Perfil del Equipo</h2>
+            <h2 className="card-title">{t.dashboard.profileTitle}</h2>
             <Link to="/sistema" className="card-link">
-              Ver detalles
+              {t.dashboard.profileDetails}
             </Link>
           </div>
 
@@ -228,46 +302,65 @@ export default function Dashboard({ live }) {
             <div className="skeleton-wrap">
               <div className="skeleton-status">
                 <span className="spinner-ring" />
-                <span>Leyendo ficha del hardware...</span>
+                <span>{t.dashboard.profileLoading}</span>
               </div>
-              <div className="skeleton-box" style={{ height: 42 }} />
-              <div className="skeleton-box" style={{ height: 42 }} />
-              <div className="skeleton-box" style={{ height: 42 }} />
+              <div className="skeleton-box" style={{ height: 40 }} />
+              <div className="skeleton-box" style={{ height: 40 }} />
+              <div className="skeleton-box" style={{ height: 40 }} />
             </div>
           ) : (
             <div className="kv-list">
               <div className="kv-row">
-                <span className="kv-key">Sistema Operativo</span>
-                <span className="kv-val">{profile.sistema?.Distribucion || 'N/D'}</span>
+                <span className="kv-key">{t.dashboard.profileOs}</span>
+                <span className="kv-val">
+                  {profile.sistema?.Distribucion || t.common.notAvailable}
+                </span>
               </div>
               <div className="kv-row">
-                <span className="kv-key">Procesador</span>
-                <span className="kv-val">{profile.cpu?.Marca || 'N/D'}</span>
+                <span className="kv-key">{t.dashboard.profileCpu}</span>
+                <span className="kv-val">{profile.cpu?.Marca || t.common.notAvailable}</span>
               </div>
               <div className="kv-row">
-                <span className="kv-key">Núcleos / Hilos</span>
+                <span className="kv-key">{t.dashboard.profileCores}</span>
                 <span className="kv-val tabular">
-                  {profile.cpu?.Nucleos_Fisicos ?? '—'} físicos · {profile.cpu?.Nucleos ?? '—'} lógicos
+                  {t.dashboard.profileCoresVal(
+                    profile.cpu?.Nucleos_Fisicos ?? '—',
+                    profile.cpu?.Nucleos ?? '—'
+                  )}
                 </span>
               </div>
               <div className="kv-row">
-                <span className="kv-key">Placa Madre</span>
+                <span className="kv-key">{t.dashboard.profileBoard}</span>
                 <span className="kv-val">
-                  {profile.placa ? `${profile.placa.Marca} ${profile.placa.Modelo}` : 'N/D'}
+                  {profile.placa
+                    ? `${profile.placa.Marca} ${profile.placa.Modelo}`
+                    : t.common.notAvailable}
                 </span>
               </div>
               <div className="kv-row">
-                <span className="kv-key">Salud del Equipo</span>
+                <span className="kv-key">{t.dashboard.profileHealth}</span>
                 <span className="kv-val">
-                  <Link to="/salud" className="pill mint tabular">
-                    {profile.health ? `${profile.health.score}/100 · ${profile.health.grade}` : 'Calculando...'}
+                  <Link to="/salud" className={`pill ${healthPillTone} tabular`}>
+                    {profile.health
+                      ? `${profile.health.score}/100 · ${
+                          lang === 'en'
+                            ? {
+                                Excelente: 'Excellent',
+                                Bueno: 'Good',
+                                Aceptable: 'Fair',
+                                Atención: 'Attention',
+                                Crítico: 'Critical',
+                              }[profile.health.grade] || profile.health.grade
+                            : profile.health.grade
+                        }`
+                      : t.dashboard.profileHealthCalc}
                   </Link>
                 </span>
               </div>
               <div className="kv-row">
-                <span className="kv-key">Tiempo encendido</span>
+                <span className="kv-key">{t.dashboard.profileUptime}</span>
                 <span className="kv-val tabular">
-                  {profile.sistema?.Uptime_Horas ?? '—'} horas
+                  {profile.sistema?.Uptime_Horas ?? '—'} {t.dashboard.profileHours}
                 </span>
               </div>
             </div>
@@ -276,27 +369,27 @@ export default function Dashboard({ live }) {
 
         <div className="card">
           <div className="card-head">
-            <h2 className="card-title">Estado en Tiempo Real</h2>
+            <h2 className="card-title">{t.dashboard.realtimeTitle}</h2>
             <Link to="/procesos" className="card-link">
-              Monitor completo
+              {t.dashboard.realtimeMonitor}
             </Link>
           </div>
 
           <div className="gauge-stats-row">
             <div>
-              <div className="gauge-stat-label">Procesos</div>
+              <div className="gauge-stat-label">{t.dashboard.statProcesses}</div>
               <div className="gauge-stat-val tabular">
                 {latest ? latest.processes.total : '—'}
               </div>
             </div>
             <div>
-              <div className="gauge-stat-label">Hilos CPU</div>
+              <div className="gauge-stat-label">{t.dashboard.statCpuThreads}</div>
               <div className="gauge-stat-val tabular">
                 {latest ? latest.cpu.cores.length : '—'}
               </div>
             </div>
             <div>
-              <div className="gauge-stat-label">RAM Libre</div>
+              <div className="gauge-stat-label">{t.dashboard.statFreeRam}</div>
               <div className="gauge-stat-val tabular">
                 {latest ? `${latest.memory.freeGB} GB` : '—'}
               </div>
@@ -305,12 +398,12 @@ export default function Dashboard({ live }) {
 
           <DonutGauge
             percent={latest?.memory?.percent ?? 0}
-            label="RAM en uso"
+            label={t.dashboard.donutRamLabel}
             centerValue={latest ? `${latest.memory.percent}%` : '—'}
             subText={
               latest
-                ? `${latest.memory.usedGB} GB de ${latest.memory.totalGB} GB totales`
-                : 'Sincronizando telemetría...'
+                ? t.dashboard.donutRamSub(latest.memory.usedGB, latest.memory.totalGB)
+                : t.dashboard.donutSyncing
             }
             color={
               (latest?.memory?.percent ?? 0) > 85
@@ -323,27 +416,30 @@ export default function Dashboard({ live }) {
         </div>
       </section>
 
-      {/* Accesos rápidos a todos los módulos */}
+      {/* Monochromatic Quick Modules Directory */}
       <section className="card">
         <div className="card-head">
-          <h2 className="card-title">Herramientas y Módulos</h2>
+          <h2 className="card-title">{t.dashboard.modulesTitle}</h2>
           <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-            {QUICK_MODULES.length} módulos disponibles
+            {t.dashboard.modulesCount(QUICK_MODULE_DEFS.length)}
           </span>
         </div>
 
         <div className="module-grid">
-          {QUICK_MODULES.map(({ to, name, desc, icon: Icon, tone }) => (
-            <Link key={to} to={to} className="module-card">
-              <div className={`module-icon tone-${tone}`}>
-                <Icon size={19} />
-              </div>
-              <div>
-                <div className="module-name">{name}</div>
-                <div className="module-desc">{desc}</div>
-              </div>
-            </Link>
-          ))}
+          {QUICK_MODULE_DEFS.map(({ to, key, icon: Icon }) => {
+            const copy = t.dashboard.modules[key];
+            return (
+              <Link key={to} to={to} className="module-card">
+                <div className="module-icon">
+                  <Icon size={18} strokeWidth={1.9} />
+                </div>
+                <div>
+                  <div className="module-name">{copy.name}</div>
+                  <div className="module-desc">{copy.desc}</div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
     </div>

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -23,64 +23,198 @@ import {
   Moon,
   Menu,
   X,
+  ArrowUpRight,
+  Download,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
-
-const NAV_GROUPS = [
-  {
-    label: 'General',
-    items: [
-      { to: '/', label: 'Dashboard', icon: LayoutDashboard, keywords: 'inicio resumen panel' },
-      { to: '/procesos', label: 'Procesos y Puertos', icon: Activity, badge: 'Live', keywords: 'procesos rendimiento detener reiniciar puertos' },
-      { to: '/salud', label: 'Salud y Snapshots', icon: HeartPulse, keywords: 'salud health score alertas pdf comparativa' },
-    ],
-  },
-  {
-    label: 'Mantenimiento',
-    items: [
-      { to: '/programas', label: 'Programas', icon: Package, keywords: 'apps software desinstalar runtimes' },
-      { to: '/controladores', label: 'Controladores', icon: Wrench, keywords: 'drivers actualizaciones winget windows update' },
-      { to: '/inicio', label: 'Apps de Inicio', icon: Rocket, keywords: 'startup arranque encender windows' },
-      { to: '/limpiador', label: 'Limpiador Seguro', icon: Sparkles, keywords: 'limpiar temp cache papelera espacio' },
-    ],
-  },
-  {
-    label: 'Hardware',
-    items: [
-      { to: '/cpu', label: 'Procesador', icon: Cpu, keywords: 'cpu nucleos intel amd' },
-      { to: '/ram', label: 'Memoria RAM', icon: MemoryStick, keywords: 'memoria ddr modulos' },
-      { to: '/disco', label: 'Almacenamiento', icon: HardDrive, keywords: 'disco ssd hdd nvme particiones' },
-      { to: '/placa', label: 'Placa Madre', icon: CircuitBoard, keywords: 'motherboard baseboard chasis' },
-      { to: '/graficos', label: 'Gráficos', icon: Monitor, keywords: 'gpu tarjeta video pantalla monitor' },
-      { to: '/bios', label: 'BIOS / UEFI', icon: ShieldCheck, keywords: 'firmware placa' },
-      { to: '/usb', label: 'Dispositivos USB', icon: Usb, keywords: 'puertos perifericos' },
-    ],
-  },
-  {
-    label: 'Sistema y Red',
-    items: [
-      { to: '/sistema', label: 'Sistema Operativo', icon: Laptop, keywords: 'windows linux macos kernel host' },
-      { to: '/red', label: 'Interfaces de Red', icon: Network, keywords: 'ip mac ethernet adaptadores' },
-      { to: '/wifi', label: 'Wi-Fi', icon: Wifi, keywords: 'inalambrica ssid señal' },
-    ],
-  },
-];
-
-const ALL_ITEMS = NAV_GROUPS.flatMap((g) => g.items.map((item) => ({ ...item, group: g.label })));
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Layout({ liveConnected, theme, onToggleTheme, children }) {
+  const { lang, toggleLang, t } = useLanguage();
   const [search, setSearch] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [appVersion, setAppVersion] = useState('2.3.0');
+  const [updateInfo, setUpdateInfo] = useState(null);
+  const [updateDismissed, setUpdateDismissed] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let active = true;
+
+    fetch('/api/health')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data?.version) {
+          setAppVersion(String(data.version).replace(/^v/i, ''));
+        }
+      })
+      .catch(() => {});
+
+    fetch('/api/update-check')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data?.hasUpdate) {
+          setUpdateInfo(data);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const navGroups = useMemo(
+    () => [
+      {
+        key: 'general',
+        label: t.layout.groups.general,
+        items: [
+          {
+            to: '/',
+            label: t.layout.nav.dashboard,
+            icon: LayoutDashboard,
+            keywords: 'inicio resumen panel overview dashboard home',
+          },
+          {
+            to: '/procesos',
+            label: t.layout.nav.processes,
+            icon: Activity,
+            badge: t.layout.nav.liveBadge,
+            keywords: 'procesos rendimiento detener reiniciar puertos processes ports kill live',
+          },
+          {
+            to: '/salud',
+            label: t.layout.nav.health,
+            icon: HeartPulse,
+            keywords: 'salud health score alertas pdf comparativa snapshots',
+          },
+        ],
+      },
+      {
+        key: 'maintenance',
+        label: t.layout.groups.maintenance,
+        items: [
+          {
+            to: '/programas',
+            label: t.layout.nav.programs,
+            icon: Package,
+            keywords: 'apps software desinstalar runtimes programs uninstall',
+          },
+          {
+            to: '/controladores',
+            label: t.layout.nav.drivers,
+            icon: Wrench,
+            keywords: 'drivers controladores actualizaciones winget windows update',
+          },
+          {
+            to: '/inicio',
+            label: t.layout.nav.startup,
+            icon: Rocket,
+            keywords: 'startup arranque inicio boot windows apps',
+          },
+          {
+            to: '/limpiador',
+            label: t.layout.nav.cleaner,
+            icon: Sparkles,
+            keywords: 'limpiar temp cache papelera espacio cleaner storage large files archivos grandes',
+          },
+        ],
+      },
+      {
+        key: 'hardware',
+        label: t.layout.groups.hardware,
+        items: [
+          {
+            to: '/cpu',
+            label: t.layout.nav.cpu,
+            icon: Cpu,
+            keywords: 'cpu procesador processor nucleos cores intel amd',
+          },
+          {
+            to: '/ram',
+            label: t.layout.nav.ram,
+            icon: MemoryStick,
+            keywords: 'memoria ram memory ddr modulos dimm',
+          },
+          {
+            to: '/disco',
+            label: t.layout.nav.disk,
+            icon: HardDrive,
+            keywords: 'disco almacenamiento storage ssd hdd nvme particiones partitions',
+          },
+          {
+            to: '/placa',
+            label: t.layout.nav.motherboard,
+            icon: CircuitBoard,
+            keywords: 'placa madre motherboard baseboard chasis chassis',
+          },
+          {
+            to: '/graficos',
+            label: t.layout.nav.graphics,
+            icon: Monitor,
+            keywords: 'gpu tarjeta video graficos graphics pantalla monitor display',
+          },
+          {
+            to: '/bios',
+            label: t.layout.nav.bios,
+            icon: ShieldCheck,
+            keywords: 'bios uefi firmware placa',
+          },
+          {
+            to: '/usb',
+            label: t.layout.nav.usb,
+            icon: Usb,
+            keywords: 'usb puertos perifericos devices peripherals',
+          },
+        ],
+      },
+      {
+        key: 'systemNetwork',
+        label: t.layout.groups.systemNetwork,
+        items: [
+          {
+            to: '/sistema',
+            label: t.layout.nav.os,
+            icon: Laptop,
+            keywords: 'sistema operativo operating system windows linux macos kernel host',
+          },
+          {
+            to: '/red',
+            label: t.layout.nav.network,
+            icon: Network,
+            keywords: 'red network ip mac ethernet adaptadores interfaces',
+          },
+          {
+            to: '/wifi',
+            label: t.layout.nav.wifi,
+            icon: Wifi,
+            keywords: 'wifi inalambrica wireless ssid señal signal',
+          },
+        ],
+      },
+    ],
+    [t]
+  );
+
+  const allItems = useMemo(
+    () => navGroups.flatMap((g) => g.items.map((item) => ({ ...item, group: g.label }))),
+    [navGroups]
+  );
 
   const matches = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return [];
-    return ALL_ITEMS.filter(
-      (i) => i.label.toLowerCase().includes(q) || i.keywords.includes(q) || i.group.toLowerCase().includes(q)
-    ).slice(0, 6);
-  }, [search]);
+    return allItems
+      .filter(
+        (i) =>
+          i.label.toLowerCase().includes(q) ||
+          i.keywords.includes(q) ||
+          i.group.toLowerCase().includes(q)
+      )
+      .slice(0, 6);
+  }, [allItems, search]);
 
   const handleSelectResult = (to) => {
     setSearch('');
@@ -97,32 +231,28 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
 
       <aside className={`sidebar ${mobileOpen ? 'open' : ''}`}>
         <div className="sidebar-brand">
-          <BrandLogo size={34} />
+          <BrandLogo size={32} />
           <div>
             <div className="sidebar-brand-name">SysLoom</div>
-            <div className="sidebar-brand-tag">System Suite v2.1</div>
+            <div className="sidebar-brand-tag">
+              {t.layout.brandTag} v{appVersion}
+            </div>
           </div>
           {mobileOpen && (
             <button
               type="button"
+              className="sidebar-close-btn"
               onClick={() => setMobileOpen(false)}
-              style={{
-                marginLeft: 'auto',
-                background: 'transparent',
-                border: 'none',
-                color: '#fff',
-                cursor: 'pointer',
-              }}
-              aria-label="Cerrar menú"
+              aria-label={t.layout.closeMenu}
             >
-              <X size={20} />
+              <X size={16} />
             </button>
           )}
         </div>
 
-        <nav aria-label="Navegación principal">
-          {NAV_GROUPS.map((group) => (
-            <div key={group.label} className="nav-group">
+        <nav aria-label={t.layout.navAria}>
+          {navGroups.map((group) => (
+            <div key={group.key} className="nav-group">
               <div className="nav-group-label">{group.label}</div>
               <div className="nav-list">
                 {group.items.map(({ to, label, icon: Icon, badge }) => (
@@ -134,7 +264,7 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
                     className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
                   >
                     <span className="nav-item-left">
-                      <Icon size={17} strokeWidth={2} />
+                      <Icon size={16} strokeWidth={1.9} />
                       <span>{label}</span>
                     </span>
                     {badge && <span className="nav-pill-badge">{badge}</span>}
@@ -146,7 +276,7 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
         </nav>
 
         <div className="sidebar-footer">
-          <span>SysLoom v2.1</span>
+          <span className="tabular">SysLoom v{appVersion}</span>
           <span>MIT OSS</span>
         </div>
       </aside>
@@ -158,17 +288,17 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
               type="button"
               className="mobile-menu-btn"
               onClick={() => setMobileOpen(true)}
-              aria-label="Abrir menú"
+              aria-label={t.layout.openMenu}
             >
-              <Menu size={19} />
+              <Menu size={18} />
             </button>
 
             <div className="global-search">
               <div className="global-search-input-wrap">
-                <Search size={16} color="var(--text-muted)" />
+                <Search size={15} color="var(--text-muted)" />
                 <input
                   type="text"
-                  placeholder="Buscar módulo (Drivers, Puertos, Limpiador, CPU...)"
+                  placeholder={t.layout.searchPlaceholder}
                   value={search}
                   onFocus={() => setSearchOpen(true)}
                   onBlur={() => setTimeout(() => setSearchOpen(false), 160)}
@@ -205,27 +335,80 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
           <div className="topbar-right">
             <div className={`status-chip ${liveConnected ? '' : 'offline'}`}>
               <span className="status-dot" />
-              <span>{liveConnected ? 'En vivo' : 'Conectando'}</span>
+              <span>{liveConnected ? t.layout.statusLive : t.layout.statusConnecting}</span>
             </div>
+
+            <button
+              type="button"
+              className="lang-toggle"
+              onClick={toggleLang}
+              title={t.layout.langToggleTitle}
+              aria-label={t.layout.langToggleAria}
+            >
+              <span className={`lang-option ${lang === 'es' ? 'active' : ''}`}>ES</span>
+              <span className={`lang-option ${lang === 'en' ? 'active' : ''}`}>EN</span>
+            </button>
 
             <button
               type="button"
               className="theme-toggle"
               onClick={onToggleTheme}
-              title={theme === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'}
-              aria-label="Cambiar tema claro u oscuro"
+              title={theme === 'light' ? t.layout.themeToDark : t.layout.themeToLight}
+              aria-label={t.layout.themeAria}
             >
               <span className={`theme-option ${theme === 'light' ? 'active' : ''}`}>
-                <Sun size={15} />
+                <Sun size={14} />
               </span>
               <span className={`theme-option ${theme === 'dark' ? 'active' : ''}`}>
-                <Moon size={15} />
+                <Moon size={14} />
               </span>
             </button>
           </div>
         </header>
 
-        <main className="content-wrap">{children}</main>
+        <main className="content-wrap main-content">
+          {updateInfo?.hasUpdate && !updateDismissed && (
+            <div className="update-banner" role="status">
+              <div className="update-banner-left">
+                <Download size={15} color="var(--primary)" />
+                <span>
+                  {t.layout.updateAvailable}{' '}
+                  <strong className="mono">
+                    v{String(updateInfo.latestVersion || '').replace(/^v/i, '')}
+                  </strong>
+                  {updateInfo.currentVersion && (
+                    <span style={{ color: 'var(--text-muted)', marginLeft: 6 }}>
+                      ({t.layout.updateCurrent}: v{updateInfo.currentVersion})
+                    </span>
+                  )}
+                </span>
+              </div>
+              <div className="update-banner-actions">
+                <a
+                  href={updateInfo.releaseUrl || 'https://github.com/Alfart18/SysLoom/releases'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary"
+                  style={{ padding: '4px 10px', fontSize: '0.76rem' }}
+                >
+                  {t.layout.updateAction}
+                  <ArrowUpRight size={13} />
+                </a>
+                <button
+                  type="button"
+                  className="update-dismiss-btn"
+                  onClick={() => setUpdateDismissed(true)}
+                  aria-label={t.layout.updateDismiss}
+                  title={t.layout.updateDismiss}
+                >
+                  <X size={15} />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {children}
+        </main>
       </div>
     </div>
   );

@@ -6,7 +6,7 @@ export default function DonutGauge({
   centerValue = '0%',
   subText = '',
   size = 152,
-  strokeWidth = 14,
+  strokeWidth = 12,
   color = 'var(--primary)',
 }) {
   const safePct = Math.max(0, Math.min(100, Number(percent) || 0));
@@ -37,7 +37,7 @@ export default function DonutGauge({
             strokeDasharray={circumference}
             strokeDashoffset={offset}
             transform={`rotate(-90 ${size / 2} ${size / 2})`}
-            style={{ transition: 'stroke-dashoffset 0.45s ease' }}
+            style={{ transition: 'stroke-dashoffset 0.45s ease, stroke 0.25s ease' }}
           />
         </svg>
         <div
@@ -57,14 +57,14 @@ export default function DonutGauge({
           </span>
           <span
             className="tabular"
-            style={{ fontSize: '1.45rem', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.2 }}
+            style={{ fontSize: '1.42rem', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.2 }}
           >
             {centerValue}
           </span>
         </div>
       </div>
       {subText && (
-        <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
+        <span style={{ fontSize: '0.77rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
           {subText}
         </span>
       )}

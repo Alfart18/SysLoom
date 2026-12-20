@@ -3,8 +3,8 @@ import React, { useId } from 'react';
 export default function LiveChart({
   data = [],
   maxValue = 100,
-  color = '#3b82f6',
-  height = 56,
+  color = 'var(--chart-primary)',
+  height = 54,
 }) {
   const gradId = useId();
   const width = 280;
@@ -26,11 +26,11 @@ export default function LiveChart({
     <svg
       viewBox={`0 0 ${width} ${height}`}
       preserveAspectRatio="none"
-      style={{ width: '100%', height: `${height}px`, display: 'block', borderRadius: '6px' }}
+      style={{ width: '100%', height: `${height}px`, display: 'block', borderRadius: '4px' }}
     >
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={color} stopOpacity="0.22" />
+          <stop offset="0%" stopColor={color} stopOpacity="0.14" />
           <stop offset="100%" stopColor={color} stopOpacity="0.01" />
         </linearGradient>
       </defs>
@@ -39,7 +39,7 @@ export default function LiveChart({
         d={linePath}
         fill="none"
         stroke={color}
-        strokeWidth="2.2"
+        strokeWidth="1.9"
         strokeLinejoin="round"
         strokeLinecap="round"
       />

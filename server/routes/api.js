@@ -1,12 +1,15 @@
 const express = require('express');
+const pkg = require('../../package.json');
 const systemService = require('../services/systemService');
 const programsService = require('../services/programsService');
 const processService = require('../services/processService');
 const startupService = require('../services/startupService');
 const cleanerService = require('../services/cleanerService');
+const diskAnalyzerService = require('../services/diskAnalyzerService');
 const driversService = require('../services/driversService');
 const healthService = require('../services/healthService');
-const { generateReport } = require('../services/reportService');
+const updateService = require('../services/updateService');
+const { generateReport, generateSpecCardMarkdown } = require('../services/reportService');
 
 function asyncHandler(fn) {
   return (req, res) => {
@@ -67,11 +70,24 @@ function createApiRouter() {
   router.get('/health', (req, res) => {
     res.json({
       app: 'SysLoom',
-      version: '2.1.0',
+      version: pkg.version,
       status: 'ok',
       timestamp: new Date().toISOString(),
     });
   });
+
+  // Comprobación de actualizaciones contra GitHub Releases (cacheada 6h)
+  router.get('/update-check', asyncHandler(async (req, res) => {
+    res.json(await updateService.checkForUpdates(shouldRefresh(req)));
+  }));
+
+  // Tarjeta compacta de especificaciones en Markdown (GitHub / Discord / Reddit)
+  router.get('/spec-card', asyncHandler(async (req, res) => {
+    res.json({
+      markdown: await generateSpecCardMarkdown(),
+      generatedAt: new Date().toISOString(),
+    });
+  }));
 
   // 12 módulos clásicos de diagnóstico
   router.get('/sistema', asyncHandler(async (req, res) => {
@@ -160,6 +176,20 @@ function createApiRouter() {
 
   router.post('/cleaner/clean', asyncHandler(async (req, res) => {
     res.json(await cleanerService.cleanTargets(req.body?.ids));
+  }));
+
+  // Analizador de archivos grandes y carpetas pesadas (directorios de usuario permitidos)
+  router.get('/cleaner/large-files', asyncHandler(async (req, res) => {
+    res.json(
+      await diskAnalyzerService.scanLargeFiles({
+        target: req.query.target,
+        minSizeMB: req.query.minSizeMB,
+      })
+    );
+  }));
+
+  router.post('/cleaner/reveal', asyncHandler(async (req, res) => {
+    res.json(await diskAnalyzerService.revealFileLocation(req.body?.id));
   }));
 
   // Controladores y actualizaciones (Drivers + winget + Windows Update)
