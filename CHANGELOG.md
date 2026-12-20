@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.5.1] - 2026-12-19
+
+### Fixed
+- Fixed GitHub Actions cross-platform release builds failing on tag pushes by setting `"publish": null` in `package.json` and passing `--publish never` to `electron-builder` (preventing premature auto-publish attempts before the centralized `publish` job).
+- Updated `publish` job condition in `.github/workflows/release.yml` so available platform installers still publish even if one OS runner fails.
+
+### Changed
+- Replaced legacy neon 256×256 `build/icon.png` with a sober **512×512** slate/white app icon matching the new brand identity (fixing macOS/Linux icon size requirements) and generated a multi-resolution Windows `build/icon.ico` (`16`–`256 px`).
+- Added [docs/ARCHITECTURE-TAURI-ROADMAP.md](docs/ARCHITECTURE-TAURI-ROADMAP.md) documenting the polyglot v3.x roadmap (Rust/Tauri v2 shell ~10–15 MB, fast `jwalk`/`sha2` scanner, optional C# ETW sensors).
+
 ## [2.5.0] - 2026-12-19
 
 ### Added

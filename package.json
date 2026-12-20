@@ -1,6 +1,6 @@
 {
   "name": "sysloom",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "Suite Open Source de diagnóstico de PC, telemetría en vivo, control de procesos/puertos, drivers y limpieza segura (App de Escritorio + Web UI + CLI + API).",
   "main": "index.js",
   "bin": {
@@ -17,7 +17,7 @@
     "dev:web": "npm --prefix web run dev",
     "desktop:dev": "electron desktop/main.js",
     "desktop:dir": "npm run build:web && electron-builder --win --dir",
-    "desktop:build": "npm run build:web && electron-builder --win",
+    "desktop:build": "npm run build:web && electron-builder --win --publish never",
     "install:all": "npm install && npm --prefix web install"
   },
   "keywords": [
@@ -54,6 +54,7 @@
   "build": {
     "appId": "com.alfart18.sysloom",
     "productName": "SysLoom",
+    "publish": null,
     "copyright": "Copyright © 2026 Arnold Alfaro (Alfart18)",
     "directories": {
       "output": "release",
@@ -71,7 +72,7 @@
       "LICENSE"
     ],
     "win": {
-      "icon": "build/icon.png",
+      "icon": "build/icon.ico",
       "signAndEditExecutable": false,
       "target": [
         {
