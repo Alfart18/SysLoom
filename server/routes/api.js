@@ -9,6 +9,7 @@ const diskAnalyzerService = require('../services/diskAnalyzerService');
 const driversService = require('../services/driversService');
 const healthService = require('../services/healthService');
 const doctorService = require('../services/doctorService');
+const securityService = require('../services/securityService');
 const updateService = require('../services/updateService');
 const { generateReport, generateSpecCardMarkdown } = require('../services/reportService');
 
@@ -218,6 +219,35 @@ function createApiRouter() {
   router.post('/doctor/fix', asyncHandler(async (req, res) => {
     const cleanerIds = Array.isArray(req.body?.cleanerIds) ? req.body.cleanerIds : [];
     res.json(await doctorService.applyDoctorFixes({ cleanerIds }));
+  }));
+
+  // Centro de Seguridad (Windows Defender, Firewall, auditoría local y firma/SHA-256)
+  router.get('/security/status', asyncHandler(async (req, res) => {
+    res.json(await securityService.getSecurityStatus());
+  }));
+
+  router.get('/security/audit', asyncHandler(async (req, res) => {
+    res.json(await securityService.auditSuspiciousActivity());
+  }));
+
+  router.get('/security/scan-state', (req, res) => {
+    res.json(securityService.getScanState());
+  });
+
+  router.post('/security/quick-scan', asyncHandler(async (req, res) => {
+    res.json(securityService.startQuickScan());
+  }));
+
+  router.post('/security/update-signatures', asyncHandler(async (req, res) => {
+    res.json(await securityService.updateDefenderSignatures());
+  }));
+
+  router.post('/security/inspect', asyncHandler(async (req, res) => {
+    res.json(await securityService.inspectExecutableById(req.body?.id));
+  }));
+
+  router.post('/security/open-defender', asyncHandler(async (req, res) => {
+    res.json(securityService.openWindowsSecurity());
   }));
 
   // Salud del equipo (Health Score) y Snapshots históricos

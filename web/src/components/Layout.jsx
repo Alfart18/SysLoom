@@ -16,6 +16,7 @@ import {
   Package,
   HeartPulse,
   Stethoscope,
+  Shield,
   AppWindow,
   Wrench,
   Rocket,
@@ -103,6 +104,12 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
             label: t.layout.nav.doctor,
             icon: Stethoscope,
             keywords: 'doctor optimizar checkup auditoria mantenimiento seguro optimize health',
+          },
+          {
+            to: '/seguridad',
+            label: t.layout.nav.security,
+            icon: Shield,
+            keywords: 'seguridad security defender antivirus sha256 virustotal firewall',
           },
           {
             to: '/programas',

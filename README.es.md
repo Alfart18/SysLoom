@@ -4,7 +4,7 @@
 
 # SysLoom
 
-**Suite Open Source todo-en-uno de diagnóstico de PC, telemetría en tiempo real, Mini-HUD flotante, PC Doctor, control de procesos y puertos, y gestión segura de almacenamiento.**
+**Suite Open Source todo-en-uno de diagnóstico de PC, telemetría en tiempo real, Mini-HUD flotante, PC Doctor, Centro de Seguridad, control de procesos y puertos, y gestión segura de almacenamiento.**
 
 [English](./README.md) · **Español** · [Português (BR)](./docs/readme/README.pt-BR.md) · [简体中文](./docs/readme/README.zh-CN.md) · [Français](./docs/readme/README.fr.md) · [Deutsch](./docs/readme/README.de.md)
 
@@ -25,9 +25,9 @@
 ## Míralo en acción
 
 <p align="center">
-  <img src="docs/media/demo-en.gif" alt="Demo de SysLoom v2.4.0" width="100%">
+  <img src="docs/media/demo-en.gif" alt="Demo de SysLoom v2.5.0" width="100%">
   <br />
-  <sub><strong>SysLoom v2.4.0</strong> — Telemetría en vivo, Mini-HUD flotante (<code>Ctrl+Shift+S</code>), PC Doctor en 1 clic y Analizador de Almacenamiento</sub>
+  <sub><strong>SysLoom v2.5.0</strong> — Telemetría en vivo, Mini-HUD flotante (<code>Ctrl+Shift+S</code>), PC Doctor en 1 clic, Centro de Seguridad y Analizador de Almacenamiento</sub>
 </p>
 
 <p align="center">
@@ -49,18 +49,23 @@
       <sub><strong>Suite de Almacenamiento</strong> — Limpiador Seguro y Analizador de Archivos Grandes</sub>
     </td>
   </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/security-center.png" alt="Centro de Seguridad de SysLoom — Windows Defender, Inspector de Firmas y Puertos Expuestos" width="100%" />
+      <br />
+      <sub><strong>Centro de Seguridad</strong> — Integración nativa con Windows Defender, inspector Authenticode y SHA-256 (consulta hash-only en VirusTotal) y auditoría de puertos expuestos</sub>
+    </td>
+  </tr>
 </table>
 
 ---
 
-## Novedades en v2.4.0
+## Novedades en v2.5.0
 
-- **Mini-HUD Flotante (`Ctrl+Shift+S`):** Panel compacto siempre visible (*always-on-top*) accesible desde cualquier aplicación—muestra **Top Procesos**, libera **Puertos Abiertos** en 1 clic y permite **Copiar Spec MD** sin abrir la ventana completa.
-- **System Tray en Vivo:** Tooltip con métricas de CPU/RAM en tiempo real y acciones rápidas directamente desde la barra de tareas.
-- **PC Doctor en 1 Clic:** Revisión guiada y optimización segura con comparativa real **Antes vs. Después** en memoria RAM, cachés temporales, carga de inicio y puntaje de salud.
-- **Compilación Multiplataforma:** Matriz CI oficial para **Windows** (`.exe` Setup y Portable), **Linux** (`.AppImage`) y **macOS** (`.dmg`).
-- **Listo para Equipos de TI:** Guía de instalación silenciosa NSIS, exportación automatizada por CLI, verificación SHA256 y manifiesto WinGet preparado — consulta la **[Guía para IT Admins](./docs/FOR-IT-ADMINS.md)**.
-- **Sitio Web y Documentación Multilingüe:** Landing sobria en **[GitHub Pages](https://alfart18.github.io/SysLoom/)** y READMEs en 6 idiomas.
+- **Centro de Seguridad (Integración con Windows Defender):** Estado nativo de protección en tiempo real, perfiles de firewall, frescura de firmas e historial de amenazas—además de **Escaneo Rápido** en 1 clic, **Actualización de firmas** y acceso directo a Defender, sin bloat y sin instalar un driver de kernel propio.
+- **Inspector de Firma Authenticode y SHA-256 Local:** Analiza procesos ejecutados desde carpetas escribibles por el usuario (`%TEMP%`, `Downloads`, `Public`) verificando firmas digitales y hash SHA-256 local, con **consulta a VirusTotal solo por hash** en 1 clic (nunca sube archivos).
+- **Auditoría de Puertos en Escucha Expuestos (`0.0.0.0` / `::`):** Señala servicios accesibles fuera de `127.0.0.1` para detectar exposiciones no deseadas en la red.
+- **También en la Suite (v2.4.0+):** **Mini-HUD flotante (`Ctrl+Shift+S`)**, **System Tray en vivo**, **PC Doctor en 1 clic** (Antes vs. Después), compilaciones multiplataforma (`.exe`, `.AppImage`, `.dmg`), **[Guía para IT Admins](./docs/FOR-IT-ADMINS.md)** y documentación en **[GitHub Pages](https://alfart18.github.io/SysLoom/)**.
 
 ---
 
@@ -82,6 +87,7 @@
 | **Dashboard y Telemetría en Vivo** | Gráficas en tiempo real (SSE) de CPU, RAM y tráfico de red (RX/TX), ficha del equipo, botón **Copiar Spec Card en Markdown** en 1 clic, buscador global, **Verificador de Actualizaciones**, interfaz bilingüe **EN / ES** y tema técnico sobrio **Claro / Oscuro**. |
 | **Mini-HUD Flotante y System Tray en Vivo** | El atajo global **`Ctrl+Shift+S`** despliega un Mini-HUD siempre visible con Top Procesos, liberación de puertos en 1 clic y Copiar Spec MD, junto a un **System Tray en vivo** con CPU/RAM en tiempo real y acciones rápidas. |
 | **PC Doctor en 1 Clic** | Ejecuta una auditoría guiada (`GET /api/doctor/audit`) y aplica optimizaciones seguras en lista blanca (`POST /api/doctor/fix`) con una comparativa real **Antes vs. Después**. |
+| **Centro de Seguridad** | Integración nativa con **Windows Defender** (protección en tiempo real, perfiles de firewall, frescura de firmas, Escaneo Rápido en 1 clic, actualización de firmas e historial de amenazas—sin driver de kernel propio), **inspector de firma Authenticode y SHA-256 local** para carpetas de riesgo (`%TEMP%`, `Downloads`, `Public`) con **consulta VirusTotal solo por hash** (nunca sube archivos) y **auditoría de puertos expuestos (`0.0.0.0` / `::`)**. |
 | **App de Escritorio Multiplataforma** | Aplicación nativa en Electron para **Windows** (`.exe` Setup y Portable), **Linux** (`.AppImage`) y **macOS** (`.dmg`), con servidor local embebido, selección automática de puerto libre y sin requerir Node.js. |
 | **12 Módulos de Diagnóstico Rápido** | Inspección detallada de Procesador, Memoria RAM (resumen + módulos físicos), Almacenamiento (SSD/HDD + particiones), Placa Madre, Gráficos (GPU + monitores), BIOS/UEFI, USB, Sistema Operativo, Red y Wi-Fi respaldados por caché TTL en memoria. |
 | **Procesos y Puertos Abiertos** | Carga por hilo de CPU, tabla de procesos activos con acciones seguras para **Detener** o **Reiniciar** aplicaciones (procesos críticos protegidos), y auditor de **puertos TCP/UDP en escucha** para liberar puertos ocupados (`3000`, `5432`, `8080`, etc.). |
@@ -94,11 +100,28 @@
 
 ---
 
+## Cómo se compara SysLoom
+
+Comparativa objetiva y a nivel de características entre **SysLoom** y herramientas comerciales conocidas dentro de distintas categorías de utilidades para PC:
+
+| Herramienta | Enfoque Principal | Licencia | Costo | Utilidades Incluidas | Solo Local / Anuncios |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **SysLoom (OSS)** | Diagnóstico, telemetría, mantenimiento y auditoría de seguridad | MIT Open Source | Gratis | Suite todo-en-uno | Sin anuncios, cero telemetría (`127.0.0.1`) |
+| **CCleaner Pro** | Limpieza de disco y optimización del sistema | Propietaria | Pago / Suscripción | Limpiador multi-herramienta | Varía según plan; avisos de mejora en versión gratuita |
+| **AIDA64 Extreme** | Información avanzada de hardware y benchmarks | Propietaria | Licencia paga | Diagnóstico y benchmarks | Licencia comercial de escritorio |
+| **TreeSize Pro** | Análisis de espacio en disco y reportes | Propietaria | Licencia paga | Propósito único (almacenamiento) | Licencia comercial de escritorio |
+| **Revo Uninstaller Pro** | Desinstalación de programas y restos | Propietaria | Licencia paga | Propósito único (desinstalación) | Pago; versión gratuita limitada |
+| **GlassWire** | Monitoreo de red y alertas de firewall | Propietaria | Pago / Suscripción | Propósito único (red) | Opciones de cuenta/nube; límites en versión gratuita |
+
+*Los nombres de productos son marcas comerciales de sus respectivos propietarios y se mencionan únicamente con fines de comparación objetiva de características.*
+
+---
+
 ## Descarga e Instalación
 
 No necesitas instalar Node.js ni usar la consola para utilizar la aplicación de escritorio:
 
-> **Última versión:** Descarga directamente desde **[Releases de GitHub](https://github.com/Alfart18/SysLoom/releases/latest)** (consulta [CHANGELOG.md](./CHANGELOG.md) para ver todas las novedades de v2.4.0).
+> **Última versión:** Descarga directamente desde **[Releases de GitHub](https://github.com/Alfart18/SysLoom/releases/latest)** (consulta [CHANGELOG.md](./CHANGELOG.md) para ver todas las novedades de v2.5.0).
 
 | Plataforma | Paquetes | Notas |
 | :--- | :--- | :--- |
@@ -203,7 +226,7 @@ SysLoom/
 │   ├── FOR-IT-ADMINS.md           # Guía de despliegue IT, automatización CLI y seguridad
 │   ├── media/                     # Banner de README y GIF animado
 │   ├── readme/                    # READMEs traducidos (pt-BR, zh-CN, fr, de)
-│   └── screenshots/               # Capturas de Dashboard y Analizador de Almacenamiento
+│   └── screenshots/               # Capturas de Dashboard, Analizador de Almacenamiento y Centro de Seguridad (v2.5.0)
 ├── server/
 │   ├── index.js                   # Servidor Express (API REST, SSE, Frontend estático y manejador JSON 404)
 │   ├── routes/
@@ -219,6 +242,7 @@ SysLoom/
 │       ├── driversService.js      # Auditoría WMI de drivers, actualizaciones Winget y herramientas de Windows
 │       ├── healthService.js       # Motor de Health Score (0-100) y gestión de snapshots históricos
 │       ├── doctorService.js       # Motor de PC Doctor en 1 clic (auditoría y optimización Antes vs. Después)
+│       ├── securityService.js     # Centro de Seguridad: Defender, inspector Authenticode/SHA-256 y puertos expuestos (v2.5.0)
 │       ├── reportService.js       # Generador de reportes PDF/HTML imprimible, CSV, JSON y Markdown
 │       └── updateService.js       # Verificador de nuevas versiones contra GitHub Releases
 └── web/                           # Frontend React 18 + Vite (Tema Sobrio Claro/Oscuro · EN/ES)
@@ -227,7 +251,7 @@ SysLoom/
         ├── hooks/                 # useApiData, useLiveMetrics (EventSource SSE)
         ├── i18n/
         │   └── LanguageContext.jsx # Contexto de traducción en vivo Inglés / Español
-        ├── pages/                 # Dashboard, Doctor, HardwareDetail, LiveMonitor, Programs, Drivers, Startup, Cleaner, Health
+        ├── pages/                 # Dashboard, Doctor, SecurityCenter (v2.5.0), HardwareDetail, LiveMonitor, Programs, Drivers, Startup, Cleaner, Health
         └── styles/theme.css       # Sistema de diseño técnico sobrio Claro/Oscuro
 ```
 
@@ -253,6 +277,13 @@ SysLoom/
 | `GET` / `POST` | `/api/drivers` · `/drivers/updates` · `/drivers/upgrade` · `/drivers/open-tool` | Auditoría WMI de controladores, actualizaciones Winget y herramientas de Windows |
 | `GET` | `/api/doctor/audit` | Ejecuta la auditoría de PC Doctor en 1 clic y devuelve optimizaciones seguras con métricas base |
 | `POST` | `/api/doctor/fix` | Aplica las optimizaciones seguras seleccionadas en lista blanca y devuelve la comparativa Antes vs. Después |
+| `GET` | `/api/security/status` | Estado en tiempo real de Windows Defender, perfiles de firewall, frescura de firmas e historial de amenazas |
+| `GET` | `/api/security/audit` | Audita procesos en carpetas escribibles (`%TEMP%`, `Downloads`, `Public`) y puertos expuestos (`0.0.0.0` / `::`) |
+| `GET` | `/api/security/scan-state` | Estado y progreso actual del escaneo rápido y actualización de firmas de Defender |
+| `POST` | `/api/security/quick-scan` | Inicia un Escaneo Rápido nativo de Windows Defender |
+| `POST` | `/api/security/update-signatures` | Inicia la actualización nativa de firmas de Windows Defender |
+| `POST` | `/api/security/inspect` | Calcula el SHA-256 local y verifica la firma Authenticode de un ejecutable validado (consulta VirusTotal solo por hash) |
+| `POST` | `/api/security/open-defender` | Abre Seguridad de Windows / Defender directamente en el equipo |
 | `GET` / `POST` / `DELETE` | `/api/health-check` · `/api/snapshots` | Cálculo de Health Score y gestión de snapshots históricos |
 | `GET` | `/api/report?format=pdf\|csv\|json\|md` | Genera un reporte técnico imprimible en PDF o descargable |
 
@@ -263,7 +294,8 @@ SysLoom/
 ## Seguridad y privacidad
 
 - **Acceso local por defecto (`127.0.0.1`):** El servidor embebido solo escucha en `localhost` y nunca se expone a la red salvo configuración explícita (`HOST=0.0.0.0`).
-- **Cero telemetría y cero rastreo:** Toda la inspección de hardware, métricas y snapshots permanecen estrictamente en tu equipo. Ningún dato de diagnóstico se envía a terceros.
+- **Cero telemetría y cero rastreo:** Toda la inspección de hardware, métricas y snapshots permanecen estrictamente en tu equipo. Ningún dato de diagnóstico se envía a terceros. La consulta opcional a **VirusTotal** en el Centro de Seguridad es **solo por hash (SHA-256)** y nunca sube archivos.
+- **Sin driver de kernel propio:** El Centro de Seguridad se apoya directamente en las APIs nativas de **Windows Defender** y utilidades estándar del sistema operativo—sin agentes adicionales invasivos.
 - **Rutas en lista blanca e IDs opacos en servidor:** La desinstalación de programas, el limpiador de espacio, las correcciones de PC Doctor, la apertura de archivos grandes en el Explorador, el gestor de inicio y las actualizaciones de Winget utilizan **IDs opacos y listas blancas validadas en servidor**, nunca rutas ni comandos arbitrarios enviados desde la interfaz.
 - **Protección de procesos críticos:** Se bloquea automáticamente la detención de procesos esenciales del kernel, del sistema operativo y del propio SysLoom, y toda acción sensible solicita confirmación explícita.
 

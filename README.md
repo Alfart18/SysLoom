@@ -4,7 +4,7 @@
 
 # SysLoom
 
-**All-in-One Open-Source PC Diagnostics, Live Telemetry, Floating Mini-HUD, PC Doctor, Process & Port Control, and Safe Storage Suite.**
+**All-in-One Open-Source PC Diagnostics, Live Telemetry, Floating Mini-HUD, PC Doctor, Security Center, Process & Port Control, and Safe Storage Suite.**
 
 **English** · [Español](./README.es.md) · [Português (BR)](./docs/readme/README.pt-BR.md) · [简体中文](./docs/readme/README.zh-CN.md) · [Français](./docs/readme/README.fr.md) · [Deutsch](./docs/readme/README.de.md)
 
@@ -25,9 +25,9 @@
 ## See it in Action
 
 <p align="center">
-  <img src="docs/media/demo-en.gif" alt="SysLoom v2.4.0 Demo" width="100%">
+  <img src="docs/media/demo-en.gif" alt="SysLoom v2.5.0 Demo" width="100%">
   <br />
-  <sub><strong>SysLoom v2.4.0</strong> — Live telemetry, Floating Mini-HUD (<code>Ctrl+Shift+S</code>), 1-Click PC Doctor, and Safe Storage Analyzer</sub>
+  <sub><strong>SysLoom v2.5.0</strong> — Live telemetry, Floating Mini-HUD (<code>Ctrl+Shift+S</code>), 1-Click PC Doctor, Security Center, and Safe Storage Analyzer</sub>
 </p>
 
 <p align="center">
@@ -49,18 +49,23 @@
       <sub><strong>Storage Suite</strong> — Safe Cleaner &amp; Large Files Analyzer</sub>
     </td>
   </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/security-center.png" alt="SysLoom Security Center — Windows Defender, Signature Inspector & Exposed Ports Audit" width="100%" />
+      <br />
+      <sub><strong>Security Center</strong> — Native Windows Defender integration, Authenticode &amp; SHA-256 inspector (hash-only VirusTotal lookup), and exposed listening ports audit</sub>
+    </td>
+  </tr>
 </table>
 
 ---
 
-## What's New in v2.4.0
+## What's New in v2.5.0
 
-- **Floating Mini-HUD (`Ctrl+Shift+S`):** Summon an always-on-top compact telemetry panel from anywhere—monitor live CPU/RAM, inspect **Top Processes**, release occupied **Open Ports** in 1 click, and **Copy Spec MD** without opening the full window.
-- **Live System Tray:** Real-time CPU and RAM tooltip plus quick actions right from the taskbar / menu bar.
-- **1-Click PC Doctor:** Guided system checkup and safe optimization flow with a real **Before vs. After** comparison across RAM, temp caches, startup load, and health score.
-- **Cross-Platform Desktop Builds:** Official CI matrix delivering **Windows** (`.exe` Setup & Portable), **Linux** (`.AppImage`), and **macOS** (`.dmg`).
-- **IT Admin & Enterprise Ready:** Silent NSIS deployment guide, automated CLI inventory exports, SHA256 verification, and WinGet manifest readiness—see the **[IT Admin Guide](./docs/FOR-IT-ADMINS.md)**.
-- **Global Landing Page & Multi-Language Docs:** Clean documentation site on **[GitHub Pages](https://alfart18.github.io/SysLoom/)** and READMEs in 6 languages.
+- **Security Center (Windows Defender Integration):** Native status for real-time protection, firewall profiles, signature freshness, and threat history—plus 1-click **Quick Scan**, **Signature Updates**, and direct Defender shortcuts with zero bloat and no custom kernel driver.
+- **Authenticode Signature & Local SHA-256 Inspector:** Inspects executables running from user-writable folders (`%TEMP%`, `Downloads`, `Public`) for publisher signatures and local SHA-256 hashes, with a 1-click **VirusTotal hash-only lookup** (never uploads files).
+- **Exposed Listening Ports Audit (`0.0.0.0` / `::`):** Flags active services bound outside `127.0.0.1` so you can spot unintended LAN/external exposure immediately.
+- **Also in the Suite (v2.4.0+):** Floating **Mini-HUD (`Ctrl+Shift+S`)**, **Live System Tray**, **1-Click PC Doctor** (Before vs. After), cross-platform desktop builds (`.exe`, `.AppImage`, `.dmg`), **[IT Admin Guide](./docs/FOR-IT-ADMINS.md)**, and **[GitHub Pages](https://alfart18.github.io/SysLoom/)** documentation.
 
 ---
 
@@ -82,6 +87,7 @@
 | **Dashboard & Live Telemetry** | Real-time SSE charts for CPU, RAM, and network throughput (RX/TX), system overview card, **1-click Copy Markdown Spec Card**, global search, **Update Checker**, **EN / ES bilingual UI**, and a sober technical **Light / Dark** theme. |
 | **Floating Mini-HUD & Live Tray** | Global shortcut **`Ctrl+Shift+S`** toggles an always-on-top Mini-HUD showing Top Processes, 1-click Open Port release, and Copy Spec MD, paired with a **Live System Tray** displaying real-time CPU/RAM tooltips and quick actions. |
 | **1-Click PC Doctor** | Runs a guided diagnostic audit (`GET /api/doctor/audit`) and applies safe, allowlisted optimizations (`POST /api/doctor/fix`) with an accurate **Before vs. After** comparison. |
+| **Security Center** | Native **Windows Defender** integration (real-time status, firewall profiles, signature freshness, 1-click Quick Scan, signature updates, threat history—no custom kernel driver), **Authenticode signature & local SHA-256 inspector** for risky user-writable folders (`%TEMP%`, `Downloads`, `Public`) with **VirusTotal hash-only lookup** (never uploads files), and **exposed listening ports audit (`0.0.0.0` / `::`)**. |
 | **Cross-Platform Desktop App** | Native Electron desktop app for **Windows** (`.exe` Setup & Portable), **Linux** (`.AppImage`), and **macOS** (`.dmg`) with embedded local server, automatic free-port selection, and zero Node.js prerequisite. |
 | **12 Fast Diagnostic Modules** | Deep inspection of CPU, RAM (summary + physical DIMMs), Storage (SSD/HDD + partitions), Motherboard, Graphics (GPU + displays), BIOS/UEFI, USB, OS, Network, and Wi-Fi backed by an in-memory TTL cache. |
 | **Process & Open Port Control** | Per-thread CPU load, active process table with safe **Stop** and **Restart** actions (critical OS processes protected), and a **listening TCP/UDP port auditor** to identify and free occupied dev ports (`3000`, `5432`, `8080`, etc.). |
@@ -94,11 +100,28 @@
 
 ---
 
+## How SysLoom Compares
+
+A factual, feature-level overview comparing **SysLoom** against widely used commercial PC utility tools across core categories:
+
+| Tool | Primary Focus | License | Cost | Bundled Utilities | Local-Only / Ads |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **SysLoom (OSS)** | Diagnostics, telemetry, maintenance & security audit | MIT Open Source | Free | All-in-one suite | No ads, zero telemetry (`127.0.0.1`) |
+| **CCleaner Pro** | Disk cleaning & system optimization | Proprietary | Paid / Subscription | Multi-tool cleaner | Varies by tier; upsells on free tier |
+| **AIDA64 Extreme** | Deep hardware info & benchmarking | Proprietary | Paid license | Diagnostics & benchmarks | Commercial desktop license |
+| **TreeSize Pro** | Disk space analysis & reporting | Proprietary | Paid license | Single-purpose (storage) | Commercial desktop license |
+| **Revo Uninstaller Pro** | Program uninstallation & leftover cleanup | Proprietary | Paid license | Single-purpose (uninstall) | Paid; limited free tier |
+| **GlassWire** | Network monitoring & firewall alerts | Proprietary | Paid / Subscription | Single-purpose (network) | Optional account/cloud; freemium limits |
+
+*Product names are trademarks of their respective owners and are listed solely for factual, feature-level comparison.*
+
+---
+
 ## Download & Install
 
 No Node.js installation or terminal setup is required to run the desktop app:
 
-> **Latest Release:** Download directly from **[GitHub Releases](https://github.com/Alfart18/SysLoom/releases/latest)** (see [CHANGELOG.md](./CHANGELOG.md) for what's new in v2.4.0).
+> **Latest Release:** Download directly from **[GitHub Releases](https://github.com/Alfart18/SysLoom/releases/latest)** (see [CHANGELOG.md](./CHANGELOG.md) for what's new in v2.5.0).
 
 | Platform | Packages | Notes |
 | :--- | :--- | :--- |
@@ -203,7 +226,7 @@ SysLoom/
 │   ├── FOR-IT-ADMINS.md           # Enterprise/IT deployment, CLI automation & security guide
 │   ├── media/                     # README banner & animated demo GIF
 │   ├── readme/                    # Translated READMEs (pt-BR, zh-CN, fr, de)
-│   └── screenshots/               # Dashboard & Storage Analyzer screenshots
+│   └── screenshots/               # Dashboard, Storage Analyzer & Security Center screenshots (v2.5.0)
 ├── server/
 │   ├── index.js                   # Express server (REST API, SSE, static UI, JSON 404 handler)
 │   ├── routes/
@@ -219,6 +242,7 @@ SysLoom/
 │       ├── driversService.js      # WMI driver audit, Winget upgrades, and Windows tool shortcuts
 │       ├── healthService.js       # 0-100 Health Score engine and historical snapshot storage
 │       ├── doctorService.js       # 1-Click PC Doctor audit & safe fix engine (Before vs. After)
+│       ├── securityService.js     # Security Center: Defender status, Authenticode/SHA-256 inspector & port audit (v2.5.0)
 │       ├── reportService.js       # Printable PDF/HTML, CSV, JSON, and Markdown report generator
 │       └── updateService.js       # GitHub Releases version check service
 └── web/                           # React 18 + Vite frontend (Sober Light & Dark · EN/ES)
@@ -227,7 +251,7 @@ SysLoom/
         ├── hooks/                 # useApiData, useLiveMetrics (EventSource SSE)
         ├── i18n/
         │   └── LanguageContext.jsx # Live English / Spanish translation context
-        ├── pages/                 # Dashboard, Doctor, HardwareDetail, LiveMonitor, Programs, Drivers, Startup, Cleaner, Health
+        ├── pages/                 # Dashboard, Doctor, SecurityCenter (v2.5.0), HardwareDetail, LiveMonitor, Programs, Drivers, Startup, Cleaner, Health
         └── styles/theme.css       # Sober technical Light & Dark design tokens
 ```
 
@@ -253,6 +277,13 @@ SysLoom/
 | `GET` / `POST` | `/api/drivers` · `/drivers/updates` · `/drivers/upgrade` · `/drivers/open-tool` | WMI driver audit, Winget upgrades, and Windows system tool launchers |
 | `GET` | `/api/doctor/audit` | Runs the 1-Click PC Doctor audit and returns actionable safe fixes with baseline metrics |
 | `POST` | `/api/doctor/fix` | Executes selected allowlisted PC Doctor fixes and returns a Before vs. After comparison |
+| `GET` | `/api/security/status` | Windows Defender real-time status, firewall profiles, signature freshness, and threat history |
+| `GET` | `/api/security/audit` | Audits processes in user-writable folders (`%TEMP%`, `Downloads`, `Public`) and exposed listening ports (`0.0.0.0` / `::`) |
+| `GET` | `/api/security/scan-state` | Returns current status/progress of Defender quick scans and signature updates |
+| `POST` | `/api/security/quick-scan` | Triggers a native Windows Defender Quick Scan |
+| `POST` | `/api/security/update-signatures` | Triggers a native Windows Defender signature update |
+| `POST` | `/api/security/inspect` | Computes local SHA-256 and checks Authenticode signature for a validated executable (for hash-only VirusTotal lookup) |
+| `POST` | `/api/security/open-defender` | Opens Windows Security / Defender directly on the host machine |
 | `GET` / `POST` / `DELETE` | `/api/health-check` · `/api/snapshots` | Health Score computation and historical snapshot management |
 | `GET` | `/api/report?format=pdf\|csv\|json\|md` | Generates a printable PDF or downloadable technical report |
 
@@ -263,7 +294,8 @@ SysLoom/
 ## Security & Privacy
 
 - **Local-Only by Default (`127.0.0.1`):** The embedded server binds exclusively to localhost and is never exposed to your network unless you explicitly set `HOST=0.0.0.0`.
-- **Zero Telemetry & Zero Tracking:** All hardware inspection, process metrics, and snapshots remain strictly on your device. No analytics or diagnostic data ever leaves your machine.
+- **Zero Telemetry & Zero Tracking:** All hardware inspection, process metrics, and snapshots remain strictly on your device. No analytics or diagnostic data ever leaves your machine. The Security Center's optional **VirusTotal lookup is hash-only (SHA-256)** and never uploads files.
+- **No Custom Kernel Driver:** Security Center builds directly on native **Windows Defender** APIs and standard OS tooling—zero extra background agents or invasive kernel drivers.
 - **Allowlisted Paths & Opaque Server IDs:** Program uninstallation, storage cleaning, PC Doctor fixes, large-file explorer reveal, startup toggling, and Winget upgrades all operate on **opaque IDs and server-side allowlists**—never arbitrary file paths or shell commands passed from the UI.
 - **Critical Process Protection:** Essential kernel, OS, and SysLoom processes are automatically blocked from termination, and every destructive or state-changing action requires explicit user confirmation.
 

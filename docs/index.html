@@ -6,9 +6,62 @@
     <title>SysLoom — Local PC Diagnostics, Live Telemetry &amp; Maintenance Suite</title>
     <meta
       name="description"
-      content="Open-source, 100% local PC diagnostics suite with floating Mini-HUD (Ctrl+Shift+S), 1-Click PC Doctor, live telemetry, process and port control, and safe storage analysis."
+      content="Open-source, 100% local PC diagnostics suite with Security Center, floating Mini-HUD (Ctrl+Shift+S), 1-Click PC Doctor, live telemetry, process and port control, and safe storage analysis."
     />
     <link rel="stylesheet" href="./styles.css" />
+    <style>
+      .compare-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow-x: auto;
+        box-shadow: var(--shadow-sm);
+      }
+      .compare-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+        text-align: left;
+      }
+      .compare-table th,
+      .compare-table td {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      .compare-table th {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-subtle);
+        background: var(--surface-subtle);
+        white-space: nowrap;
+      }
+      .compare-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+      .compare-table tbody tr.compare-oss td {
+        background: var(--accent-soft);
+        color: var(--text);
+        font-weight: 600;
+      }
+      .compare-table td:first-child {
+        white-space: nowrap;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .compare-table td {
+        color: var(--text-muted);
+      }
+      .compare-note {
+        margin: 12px 4px 0;
+        font-size: 0.78rem;
+        color: var(--text-subtle);
+        text-align: center;
+        font-style: italic;
+      }
+    </style>
   </head>
   <body>
     <header class="site-header">
@@ -16,11 +69,12 @@
         <a class="brand" href="#top">
           <span class="brand-mark">SL</span>
           <span>SysLoom</span>
-          <span class="brand-version">v2.4.0</span>
+          <span class="brand-version">v2.5.0</span>
         </a>
         <nav class="nav" aria-label="Primary">
           <a class="hide-sm" href="#preview">Preview</a>
           <a class="hide-sm" href="#features">Features</a>
+          <a class="hide-sm" href="#compare">Compare</a>
           <a class="hide-sm" href="#downloads">Downloads</a>
           <a
             class="hide-sm"
@@ -49,8 +103,9 @@
           <h1>Local PC diagnostics and telemetry without the bloat.</h1>
           <p class="hero-subtitle">
             Monitor CPU, RAM, and network traffic in real time, summon the floating Mini-HUD
-            with <strong>Ctrl+Shift+S</strong>, run 1-Click PC Doctor, free occupied ports, and
-            analyze storage—all in one sober, private desktop app.
+            with <strong>Ctrl+Shift+S</strong>, audit security with Windows Defender integration,
+            run 1-Click PC Doctor, free occupied ports, and analyze storage—all in one sober,
+            private desktop app.
           </p>
 
           <div class="hero-actions">
@@ -143,6 +198,15 @@
               >
                 Storage Analyzer
               </button>
+              <button
+                type="button"
+                class="preview-tab"
+                data-preview="security"
+                role="tab"
+                aria-selected="false"
+              >
+                Security Center
+              </button>
             </div>
           </div>
 
@@ -172,6 +236,18 @@
           </div>
 
           <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <h3>Security Center</h3>
+              <p>
+                Native Windows Defender status, 1-click Quick Scan &amp; signature updates,
+                Authenticode &amp; SHA-256 inspector (hash-only VirusTotal lookup), and exposed
+                listening ports audit (<code>0.0.0.0</code> / <code>::</code>).
+              </p>
+            </article>
+
             <article class="feature-card">
               <div class="feature-icon" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/><path d="M12 16v4"/></svg>
@@ -239,6 +315,86 @@
               </p>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section id="compare" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Open-Source Alternative</h2>
+            <p>
+              A factual, feature-level comparison of SysLoom against widely used commercial PC
+              utility categories.
+            </p>
+          </div>
+
+          <div class="compare-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tool</th>
+                  <th scope="col">Primary Focus</th>
+                  <th scope="col">License</th>
+                  <th scope="col">Cost</th>
+                  <th scope="col">Bundled Utilities</th>
+                  <th scope="col">Local-Only / Ads</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="compare-oss">
+                  <td>SysLoom (OSS)</td>
+                  <td>Diagnostics, telemetry, maintenance &amp; security audit</td>
+                  <td>MIT Open Source</td>
+                  <td>Free</td>
+                  <td>All-in-one suite</td>
+                  <td>No ads, zero telemetry</td>
+                </tr>
+                <tr>
+                  <td>CCleaner Pro</td>
+                  <td>Disk cleaning &amp; system optimization</td>
+                  <td>Proprietary</td>
+                  <td>Paid / Subscription</td>
+                  <td>Multi-tool cleaner</td>
+                  <td>Upsells on free tier</td>
+                </tr>
+                <tr>
+                  <td>AIDA64 Extreme</td>
+                  <td>Deep hardware info &amp; benchmarking</td>
+                  <td>Proprietary</td>
+                  <td>Paid license</td>
+                  <td>Diagnostics &amp; benchmarks</td>
+                  <td>Commercial license</td>
+                </tr>
+                <tr>
+                  <td>TreeSize Pro</td>
+                  <td>Disk space analysis &amp; reporting</td>
+                  <td>Proprietary</td>
+                  <td>Paid license</td>
+                  <td>Single-purpose (storage)</td>
+                  <td>Commercial license</td>
+                </tr>
+                <tr>
+                  <td>Revo Uninstaller Pro</td>
+                  <td>Program uninstallation &amp; leftover cleanup</td>
+                  <td>Proprietary</td>
+                  <td>Paid license</td>
+                  <td>Single-purpose (uninstall)</td>
+                  <td>Limited free tier</td>
+                </tr>
+                <tr>
+                  <td>GlassWire</td>
+                  <td>Network monitoring &amp; firewall alerts</td>
+                  <td>Proprietary</td>
+                  <td>Paid / Subscription</td>
+                  <td>Single-purpose (network)</td>
+                  <td>Account/cloud options; freemium</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="compare-note">
+            Product names are trademarks of their respective owners and are listed solely for factual, feature-level comparison.
+          </p>
         </div>
       </section>
 
@@ -402,6 +558,11 @@
             src: './screenshots/storage-analyzer.png',
             alt: 'SysLoom Safe Cleaner & Large Files Analyzer',
             caption: 'Storage Suite — Allowlisted Safe Cleaner paired with the Large Files Analyzer.'
+          },
+          security: {
+            src: './screenshots/security-center.png',
+            alt: 'SysLoom Security Center',
+            caption: 'Security Center — Native Windows Defender integration, Authenticode & SHA-256 inspector (hash-only VirusTotal lookup), and exposed listening ports audit.'
           }
         };
 

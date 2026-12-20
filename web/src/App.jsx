@@ -10,6 +10,7 @@ import StorageCleaner from './pages/StorageCleaner';
 import DriversManager from './pages/DriversManager';
 import HealthSnapshots from './pages/HealthSnapshots';
 import PcDoctor from './pages/PcDoctor';
+import SecurityCenter from './pages/SecurityCenter';
 import MiniHud from './pages/MiniHud';
 import { useLiveMetrics } from './hooks/useLiveMetrics';
 
@@ -55,6 +56,7 @@ export default function App() {
               <Route path="/procesos" element={<LiveMonitor live={live} />} />
               <Route path="/salud" element={<HealthSnapshots />} />
               <Route path="/doctor" element={<PcDoctor />} />
+              <Route path="/seguridad" element={<SecurityCenter />} />
               <Route path="/programas" element={<ProgramsManager />} />
               <Route path="/controladores" element={<DriversManager />} />
               <Route path="/inicio" element={<StartupManager />} />

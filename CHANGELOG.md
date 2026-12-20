@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.5.0] - 2026-12-19
+
+### Added
+- **Security Center (`securityService.js`, `SecurityCenter.jsx`):** Added a native, zero-bloat security workspace with no custom kernel driver:
+  - **Windows Defender Integration (`GET /api/security/status`, `POST /api/security/open-defender`):** Reports real-time protection status, firewall profiles, signature freshness, and threat history, with a direct shortcut to Windows Security / Defender.
+  - **1-Click Quick Scan & Signature Updates (`POST /api/security/quick-scan`, `POST /api/security/update-signatures`, `GET /api/security/scan-state`):** Trigger and track Defender Quick Scans and definition updates right from SysLoom.
+  - **Authenticode Signature & Local SHA-256 Inspector (`POST /api/security/inspect`):** Inspects executables running from risky user-writable folders (`%TEMP%`, `Downloads`, `Public`) for digital signatures and local SHA-256 hashes, with 1-click **VirusTotal hash-only lookup** (never uploads files).
+  - **Exposed Listening Ports Audit (`GET /api/security/audit`):** Flags services listening on `0.0.0.0` or `::` that are reachable outside `127.0.0.1`.
+- **Objective Competitor Comparison Documentation:** Added respectful, strictly factual comparison tables (with trademark disclaimer) in `README.md`, `README.es.md`, and the GitHub Pages landing site (`docs/index.html`).
+- **Updated Documentation & Landing Preview:** Added `docs/screenshots/security-center.png` to the READMEs and the GitHub Pages preview switcher, plus the Security Center feature card and updated `/api/security/*` endpoint docs.
+
+---
+
 ## [2.4.0] - 2026-12-19
 
 ### Added
@@ -61,6 +74,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Live Telemetry & 12 Diagnostic Modules:** Added real-time Server-Sent Events (`/api/live`) and cached diagnostics for CPU, RAM, Storage, Motherboard, GPU, BIOS/UEFI, USB, OS, Network, and Wi-Fi.
 - **System Maintenance Suite:** Added Process & Open Port control, Installed Programs & Dev Runtimes manager, WMI Driver audit with Winget updates, Startup App manager, allowlisted Safe Storage Cleaner, 0–100 Health Score with comparable Snapshots, multi-format reports (PDF, CSV, JSON, Markdown), and an interactive CLI.
 
+[2.5.0]: https://github.com/Alfart18/SysLoom/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/Alfart18/SysLoom/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/Alfart18/SysLoom/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/Alfart18/SysLoom/compare/v2.1.0...v2.2.0
