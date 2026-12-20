@@ -1,0 +1,21 @@
+# Created using scripts/winget-manifest.ps1
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+
+PackageIdentifier: Alfart18.SysLoom
+PackageVersion: 2.5.1
+Platform:
+- Windows.Desktop
+InstallerType: nullsoft
+Scope: user
+InstallModes:
+- interactive
+- silent
+- silentWithProgress
+UpgradeBehavior: install
+ReleaseDate: 2026-12-20
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/Alfart18/SysLoom/releases/download/v2.5.1/SysLoom-Setup-2.5.1.exe
+  InstallerSha256: BE77A8D234CA4655C0DB734E58AC766B3192CBD211D16076A78380B8873B1EF9
+ManifestType: installer
+ManifestVersion: 1.6.0

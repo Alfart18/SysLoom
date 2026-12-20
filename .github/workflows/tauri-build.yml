@@ -1,0 +1,44 @@
+name: Build Tauri v2 Lite Prototype (Rust)
+
+on:
+  push:
+    paths:
+      - 'src-tauri/**'
+      - '.github/workflows/tauri-build.yml'
+  workflow_dispatch:
+
+jobs:
+  build-windows-tauri:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Rust stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install web dependencies & build UI
+        run: |
+          npm --prefix web install
+          npm run build:web
+
+      - name: Build Tauri v2 NSIS installer (WebView2)
+        run: npx --yes @tauri-apps/cli@^2 build --bundles nsis
+
+      - name: Upload SysLoom Lite (Tauri v2) artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sysloom-tauri-lite-windows
+          path: src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error

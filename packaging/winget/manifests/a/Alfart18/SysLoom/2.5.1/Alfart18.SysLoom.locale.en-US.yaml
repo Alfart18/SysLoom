@@ -1,0 +1,27 @@
+# Created using scripts/winget-manifest.ps1
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+
+PackageIdentifier: Alfart18.SysLoom
+PackageVersion: 2.5.1
+PackageLocale: en-US
+Publisher: Arnold Alfaro (Alfart18)
+PublisherUrl: https://github.com/Alfart18
+PublisherSupportUrl: https://github.com/Alfart18/SysLoom/issues
+PackageName: SysLoom
+PackageUrl: https://github.com/Alfart18/SysLoom
+License: MIT
+LicenseUrl: https://github.com/Alfart18/SysLoom/blob/main/LICENSE
+Copyright: Copyright (c) 2026 Arnold Alfaro (Alfart18)
+ShortDescription: Open-source PC diagnostics, live telemetry, process/port control, drivers, and safe cleanup suite.
+Description: SysLoom combines hardware diagnostics, live CPU/RAM/network telemetry, a floating Mini-HUD, PC Doctor one-click safe cleanup, startup manager, drivers audit, open ports inspector, and exportable reports in a local-first desktop app, web UI, and CLI.
+Tags:
+- diagnostics
+- hardware
+- system-monitor
+- telemetry
+- pc-cleaner
+- electron
+- open-source
+ReleaseNotesUrl: https://github.com/Alfart18/SysLoom/releases/tag/v2.5.1
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0
