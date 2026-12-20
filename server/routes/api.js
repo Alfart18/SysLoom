@@ -8,6 +8,7 @@ const cleanerService = require('../services/cleanerService');
 const diskAnalyzerService = require('../services/diskAnalyzerService');
 const driversService = require('../services/driversService');
 const healthService = require('../services/healthService');
+const doctorService = require('../services/doctorService');
 const updateService = require('../services/updateService');
 const { generateReport, generateSpecCardMarkdown } = require('../services/reportService');
 
@@ -207,6 +208,16 @@ function createApiRouter() {
 
   router.post('/drivers/open-tool', asyncHandler(async (req, res) => {
     res.json(driversService.openWindowsSystemTool(req.body?.tool));
+  }));
+
+  // PC Doctor (Auditoría integral y reparación segura en 1 clic)
+  router.get('/doctor/audit', asyncHandler(async (req, res) => {
+    res.json(await doctorService.runDoctorAudit());
+  }));
+
+  router.post('/doctor/fix', asyncHandler(async (req, res) => {
+    const cleanerIds = Array.isArray(req.body?.cleanerIds) ? req.body.cleanerIds : [];
+    res.json(await doctorService.applyDoctorFixes({ cleanerIds }));
   }));
 
   // Salud del equipo (Health Score) y Snapshots históricos

@@ -1,6 +1,6 @@
 {
   "name": "sysloom",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Suite Open Source de diagnóstico de PC, telemetría en vivo, control de procesos/puertos, drivers y limpieza segura (App de Escritorio + Web UI + CLI + API).",
   "main": "index.js",
   "bin": {
@@ -99,6 +99,31 @@
     },
     "portable": {
       "artifactName": "SysLoom-Portable-${version}.${ext}"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "appImage": {
+      "artifactName": "SysLoom-${version}.${ext}"
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.utilities",
+      "target": [
+        "dmg"
+      ]
+    },
+    "dmg": {
+      "artifactName": "SysLoom-${version}-${arch}.${ext}"
     }
   }
 }

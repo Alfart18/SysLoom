@@ -15,6 +15,8 @@ import {
   Wifi,
   Package,
   HeartPulse,
+  Stethoscope,
+  AppWindow,
   Wrench,
   Rocket,
   Sparkles,
@@ -96,6 +98,12 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
         key: 'maintenance',
         label: t.layout.groups.maintenance,
         items: [
+          {
+            to: '/doctor',
+            label: t.layout.nav.doctor,
+            icon: Stethoscope,
+            keywords: 'doctor optimizar checkup auditoria mantenimiento seguro optimize health',
+          },
           {
             to: '/programas',
             label: t.layout.nav.programs,
@@ -337,6 +345,23 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
               <span className="status-dot" />
               <span>{liveConnected ? t.layout.statusLive : t.layout.statusConnecting}</span>
             </div>
+
+            <button
+              type="button"
+              className="topbar-hud-btn"
+              onClick={() => {
+                if (typeof window.sysloomDesktop?.showHud === 'function') {
+                  window.sysloomDesktop.showHud();
+                } else {
+                  navigate('/hud');
+                }
+              }}
+              title={t.layout.nav.miniHud}
+              aria-label={t.layout.nav.miniHud}
+            >
+              <AppWindow size={14} />
+              <span className="topbar-hud-label">{t.layout.nav.miniHud}</span>
+            </button>
 
             <button
               type="button"

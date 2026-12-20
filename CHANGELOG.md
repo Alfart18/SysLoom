@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.4.0] - 2026-12-19
+
+### Added
+- **Floating Mini-HUD (`Ctrl+Shift+S`):** Always-on-top compact telemetry overlay accessible globally with live CPU/RAM stats, **Top Processes**, 1-click **Open Port** release, and **Copy Spec MD**—no need to restore the full desktop window.
+- **Live System Tray Stats & Quick Actions:** Real-time CPU and RAM tooltip updates and context menu quick actions right from the taskbar / menu bar.
+- **1-Click PC Doctor (`GET /api/doctor/audit` & `POST /api/doctor/fix`):** Guided diagnostic checkup and allowlisted safe optimization workflow displaying a real **Before vs. After** comparison.
+- **Cross-Platform Release CI Matrix:** Automated desktop builds targeting **Windows** (`.exe` Setup & Portable), **Linux** (`.AppImage`), and **macOS** (`.dmg`).
+- **WinGet Manifest Generator:** Added tooling to prepare `Alfart18.SysLoom` manifests for Windows Package Manager (`winget-pkgs`) distribution.
+- **IT Admin Guide (`docs/FOR-IT-ADMINS.md`):** Documented silent NSIS deployment (`/S`), portable usage, scheduled CLI inventory exports, SHA256 verification, and security posture for IT teams.
+- **Global Documentation & 6-Language READMEs:** Added translated READMEs in Portuguese (`pt-BR`), Simplified Chinese (`zh-CN`), French (`fr`), and German (`de`) under `docs/readme/`, alongside updated English and Spanish READMEs.
+- **GitHub Pages Landing Site (`docs/index.html` & `.github/workflows/pages.yml`):** Sober white/slate institutional landing page with Light/Dark preview switcher, copyable install commands, and automated Pages deployment workflow.
+- **README Banner & Animated Demo:** Integrated top banner (`docs/media/banner-en.png`) and animated showcase (`docs/media/demo-en.gif`) directly into READMEs.
+
+### Fixed
+- **Copy Spec MD Feedback:** Eliminated duplicate checkmark rendered on the Copy Spec MD button after copying.
+- **Dynamic Localized `<title>`:** Browser/window document title now updates dynamically when switching between English and Spanish.
+
+---
+
 ## [2.3.0] - 2026-12-19
 
 ### Added
@@ -42,6 +61,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Live Telemetry & 12 Diagnostic Modules:** Added real-time Server-Sent Events (`/api/live`) and cached diagnostics for CPU, RAM, Storage, Motherboard, GPU, BIOS/UEFI, USB, OS, Network, and Wi-Fi.
 - **System Maintenance Suite:** Added Process & Open Port control, Installed Programs & Dev Runtimes manager, WMI Driver audit with Winget updates, Startup App manager, allowlisted Safe Storage Cleaner, 0–100 Health Score with comparable Snapshots, multi-format reports (PDF, CSV, JSON, Markdown), and an interactive CLI.
 
+[2.4.0]: https://github.com/Alfart18/SysLoom/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/Alfart18/SysLoom/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/Alfart18/SysLoom/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/Alfart18/SysLoom/releases/tag/v2.1.0

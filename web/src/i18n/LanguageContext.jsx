@@ -51,6 +51,8 @@ const TRANSLATIONS = {
         dashboard: 'Dashboard',
         processes: 'Procesos y Puertos',
         health: 'Salud y Snapshots',
+        doctor: 'PC Doctor',
+        miniHud: 'Mini-HUD',
         programs: 'Programas',
         drivers: 'Controladores',
         startup: 'Apps de Inicio',
@@ -75,7 +77,7 @@ const TRANSLATIONS = {
       exportError: 'No se pudo descargar el reporte.',
       copySpec: 'Copiar Ficha MD',
       copyingSpec: 'Copiando...',
-      copiedSpec: 'Copiado ✓',
+      copiedSpec: 'Copiado',
       copySpecError: 'No se pudo copiar la ficha Markdown.',
       kpiCpuLabel: 'Carga de CPU',
       kpiCpuConnecting: 'Conectando sensor de CPU...',
@@ -225,6 +227,8 @@ const TRANSLATIONS = {
         dashboard: 'Dashboard',
         processes: 'Processes & Ports',
         health: 'Health & Snapshots',
+        doctor: 'PC Doctor',
+        miniHud: 'Mini-HUD',
         programs: 'Programs',
         drivers: 'Drivers',
         startup: 'Startup Apps',
@@ -249,7 +253,7 @@ const TRANSLATIONS = {
       exportError: 'Could not download the report.',
       copySpec: 'Copy Spec MD',
       copyingSpec: 'Copying...',
-      copiedSpec: 'Copied ✓',
+      copiedSpec: 'Copied',
       copySpecError: 'Could not copy the Markdown spec card.',
       kpiCpuLabel: 'CPU Load',
       kpiCpuConnecting: 'Connecting CPU sensor...',
@@ -377,6 +381,10 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('lang', lang);
+    document.title =
+      lang === 'es'
+        ? 'SysLoom — Diagnóstico y Telemetría del Sistema'
+        : 'SysLoom — System Diagnostics & Telemetry';
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {

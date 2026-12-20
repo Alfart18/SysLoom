@@ -1,24 +1,34 @@
 <div align="center">
 
+<img src="docs/media/banner-en.png" alt="SysLoom — Local PC Diagnostics & Telemetry Suite" width="100%">
+
 # SysLoom
 
-**All-in-One Open-Source PC Diagnostics, Live Telemetry, Process & Port Control, Driver Audit, and Safe Storage Suite.**
+**All-in-One Open-Source PC Diagnostics, Live Telemetry, Floating Mini-HUD, PC Doctor, Process & Port Control, and Safe Storage Suite.**
 
-**English** · [Español](./README.es.md)
+**English** · [Español](./README.es.md) · [Português (BR)](./docs/readme/README.pt-BR.md) · [简体中文](./docs/readme/README.zh-CN.md) · [Français](./docs/readme/README.fr.md) · [Deutsch](./docs/readme/README.de.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=for-the-badge)](./LICENSE)
-[![Windows Installer](https://img.shields.io/badge/Windows-Installer_.exe-1e3a8a?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Alfart18/SysLoom/releases/latest)
-[![Electron](https://img.shields.io/badge/Desktop-Electron-334155?style=for-the-badge&logo=electron&logoColor=white)](https://www.electronjs.org/)
-[![React + Vite](https://img.shields.io/badge/UI-React%20%2B%20Vite-475569?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![CI](https://img.shields.io/github/actions/workflow/status/Alfart18/SysLoom/ci.yml?style=for-the-badge&label=CI&labelColor=0f172a)](./.github/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Alfart18/SysLoom?style=for-the-badge&label=Release&color=1e3a8a&labelColor=0f172a)](https://github.com/Alfart18/SysLoom/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Alfart18/SysLoom/total?style=for-the-badge&label=Downloads&color=334155&labelColor=0f172a)](https://github.com/Alfart18/SysLoom/releases)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-475569?style=for-the-badge&labelColor=0f172a)](https://github.com/Alfart18/SysLoom/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Alfart18/SysLoom/ci.yml?style=for-the-badge&label=CI&color=1e3a8a&labelColor=0f172a)](./.github/workflows/ci.yml)
 
-**Native Desktop App (Windows .exe) · Web UI (Light & Dark · EN/ES) · REST API + SSE · Interactive CLI**
+**Native Desktop App (`.exe` · `.AppImage` · `.dmg`) · Web UI (Light & Dark · EN/ES) · REST API + SSE · Interactive CLI**
+
+[Website](https://alfart18.github.io/SysLoom/) · [Latest Release](https://github.com/Alfart18/SysLoom/releases/latest) · [IT Admin Guide](./docs/FOR-IT-ADMINS.md) · [Changelog](./CHANGELOG.md)
 
 </div>
 
 ---
 
-## Preview
+## See it in Action
+
+<p align="center">
+  <img src="docs/media/demo-en.gif" alt="SysLoom v2.4.0 Demo" width="100%">
+  <br />
+  <sub><strong>SysLoom v2.4.0</strong> — Live telemetry, Floating Mini-HUD (<code>Ctrl+Shift+S</code>), 1-Click PC Doctor, and Safe Storage Analyzer</sub>
+</p>
 
 <p align="center">
   <img src="docs/screenshots/dashboard-light.png" alt="SysLoom Dashboard — Light Mode (Clean Technical UI)" width="100%" />
@@ -43,14 +53,25 @@
 
 ---
 
+## What's New in v2.4.0
+
+- **Floating Mini-HUD (`Ctrl+Shift+S`):** Summon an always-on-top compact telemetry panel from anywhere—monitor live CPU/RAM, inspect **Top Processes**, release occupied **Open Ports** in 1 click, and **Copy Spec MD** without opening the full window.
+- **Live System Tray:** Real-time CPU and RAM tooltip plus quick actions right from the taskbar / menu bar.
+- **1-Click PC Doctor:** Guided system checkup and safe optimization flow with a real **Before vs. After** comparison across RAM, temp caches, startup load, and health score.
+- **Cross-Platform Desktop Builds:** Official CI matrix delivering **Windows** (`.exe` Setup & Portable), **Linux** (`.AppImage`), and **macOS** (`.dmg`).
+- **IT Admin & Enterprise Ready:** Silent NSIS deployment guide, automated CLI inventory exports, SHA256 verification, and WinGet manifest readiness—see the **[IT Admin Guide](./docs/FOR-IT-ADMINS.md)**.
+- **Global Landing Page & Multi-Language Docs:** Clean documentation site on **[GitHub Pages](https://alfart18.github.io/SysLoom/)** and READMEs in 6 languages.
+
+---
+
 ## Why SysLoom?
 
 - **100% Local & Private:** Runs strictly on `127.0.0.1` with zero tracking, zero ads, and zero background telemetry phoning home.
 - **One Sober Native App:** Replaces a dozen scattered utilities (hardware spec viewers, port checkers, startup editors, cache cleaners, and update scanners) with a single fast, distraction-free workspace.
-- **Native Desktop & System Tray:** Runs as a lightweight Electron app with System Tray support so you can keep live diagnostics a single click away without cluttering your taskbar.
+- **Always Within Reach:** Between the **Floating Mini-HUD (`Ctrl+Shift+S`)** and the **Live System Tray**, diagnostics stay one shortcut away without cluttering your desktop.
 - **1-Click Markdown Spec Card:** Copy a clean, formatted Markdown hardware & OS summary directly to your clipboard—ready to paste into GitHub issues, bug reports, or tech support threads.
 - **Safe Storage & Large Files Analyzer:** Reclaim space safely from allowlisted caches (`%TEMP%`, `npm`, `pip`, `Yarn`, Recycle Bin) and pinpoint oversized files with safe reveal-in-Explorer.
-- **Built for Developers & Power Users:** Inspect and free occupied TCP/UDP ports (`3000`, `5432`, `8080`), audit signed WMI drivers, trigger 1-click **Winget** updates, switch between **English & Spanish** live, or script against the **CLI**, **REST API**, and **SSE** stream.
+- **Built for Developers, Power Users & IT Teams:** Inspect and free occupied TCP/UDP ports (`3000`, `5432`, `8080`), run **PC Doctor**, audit signed WMI drivers, trigger 1-click **Winget** updates, switch between **English & Spanish** live, or script against the **CLI**, **REST API**, and **SSE** stream.
 
 ---
 
@@ -59,7 +80,9 @@
 | Module | What's Included |
 | :--- | :--- |
 | **Dashboard & Live Telemetry** | Real-time SSE charts for CPU, RAM, and network throughput (RX/TX), system overview card, **1-click Copy Markdown Spec Card**, global search, **Update Checker**, **EN / ES bilingual UI**, and a sober technical **Light / Dark** theme. |
-| **Desktop App & System Tray** | Native Windows desktop experience powered by Electron with **System Tray** minimize/restore, embedded local server with automatic free-port selection, and zero Node.js prerequisite. |
+| **Floating Mini-HUD & Live Tray** | Global shortcut **`Ctrl+Shift+S`** toggles an always-on-top Mini-HUD showing Top Processes, 1-click Open Port release, and Copy Spec MD, paired with a **Live System Tray** displaying real-time CPU/RAM tooltips and quick actions. |
+| **1-Click PC Doctor** | Runs a guided diagnostic audit (`GET /api/doctor/audit`) and applies safe, allowlisted optimizations (`POST /api/doctor/fix`) with an accurate **Before vs. After** comparison. |
+| **Cross-Platform Desktop App** | Native Electron desktop app for **Windows** (`.exe` Setup & Portable), **Linux** (`.AppImage`), and **macOS** (`.dmg`) with embedded local server, automatic free-port selection, and zero Node.js prerequisite. |
 | **12 Fast Diagnostic Modules** | Deep inspection of CPU, RAM (summary + physical DIMMs), Storage (SSD/HDD + partitions), Motherboard, Graphics (GPU + displays), BIOS/UEFI, USB, OS, Network, and Wi-Fi backed by an in-memory TTL cache. |
 | **Process & Open Port Control** | Per-thread CPU load, active process table with safe **Stop** and **Restart** actions (critical OS processes protected), and a **listening TCP/UDP port auditor** to identify and free occupied dev ports (`3000`, `5432`, `8080`, etc.). |
 | **Programs & Dev Runtimes** | Lists real installed OS applications (search, sort by size/date) with a **safe uninstall launcher** that invokes the official uninstaller after confirmation, plus a **Dev Runtimes** tab (Node, Git, Docker, Python, Java, etc.). |
@@ -67,21 +90,30 @@
 | **Startup App Manager** | Inspects applications configured to run at login and lets you enable/disable user startup entries in a 100% reversible way. |
 | **Safe Cleaner & Large Files Analyzer** | Scans and cleans strictly allowlisted safe locations (`%TEMP%`, `npm`, `pip`, `Yarn`, Recycle Bin) while skipping locked files gracefully, paired with a **Large Files Analyzer** to locate heavy files and reveal them safely in File Explorer. |
 | **Health Score, Snapshots & Reports** | **0–100 Health Score** with actionable checks (RAM, disk space, S.M.A.R.T., temperatures, startup load, battery), comparable historical **Snapshots**, and export to **Printable PDF**, **CSV (Excel)**, **JSON**, and **Markdown**. |
-| **Interactive CLI & Automation** | Full terminal menu and headless CLI export commands for quick audits and scripts without opening a browser. |
+| **Interactive CLI & Automation** | Full terminal menu and headless CLI export commands (`--export json\|csv\|md --out <file>`) for scheduled IT audits and scripts without opening a browser. |
 
 ---
 
-## Download & Install (Windows `.exe` / Portable)
+## Download & Install
 
-No Node.js installation or terminal setup is required to run SysLoom on Windows:
+No Node.js installation or terminal setup is required to run the desktop app:
 
-> **Latest Release:** Download directly from **[GitHub Releases](https://github.com/Alfart18/SysLoom/releases/latest)** (see [CHANGELOG.md](./CHANGELOG.md) for what's new in v2.3.0).
+> **Latest Release:** Download directly from **[GitHub Releases](https://github.com/Alfart18/SysLoom/releases/latest)** (see [CHANGELOG.md](./CHANGELOG.md) for what's new in v2.4.0).
 
-Choose your preferred 64-bit Windows build:
-- **`SysLoom-Setup-x.x.x.exe`** — Standard NSIS installer with Start Menu and Desktop shortcuts.
-- **`SysLoom-Portable-x.x.x.exe`** — Standalone portable executable; run immediately with no installation.
+| Platform | Packages | Notes |
+| :--- | :--- | :--- |
+| **Windows (x64)** | `SysLoom-Setup-x.x.x.exe` · `SysLoom-Portable-x.x.x.exe` | NSIS installer (Start Menu & Desktop shortcuts, supports silent `/S`) or standalone portable build |
+| **Linux (x64)** | `SysLoom-x.x.x.AppImage` | Executable AppImage; mark executable (`chmod +x`) and launch |
+| **macOS (arm64 / x64)** | `SysLoom-x.x.x.dmg` | Drag SysLoom to Applications |
 
-Launch **SysLoom** and monitor your machine in a fast native desktop window with System Tray integration.
+### WinGet (Windows Package Manager)
+
+```powershell
+# Ready / pending winget-pkgs submission — use GitHub Releases above until merged
+winget install Alfart18.SysLoom
+```
+
+Deploying across a fleet? Read the **[IT Admin Guide](./docs/FOR-IT-ADMINS.md)** for silent installs, SHA256 verification, and scheduled inventory exports.
 
 ---
 
@@ -89,7 +121,7 @@ Launch **SysLoom** and monitor your machine in a fast native desktop window with
 
 ### Prerequisites
 - **Node.js 18+** (Node.js 20+ recommended)
-- **Windows 10/11** for full native support (Registry, WMI, Winget, Windows Update, System Tray), or **Linux / macOS** for core diagnostics, Web UI, CLI, and live telemetry.
+- **Windows 10/11** for full native support (Registry, WMI, Winget, Windows Update, System Tray), or **Linux / macOS** for core diagnostics, Web UI, CLI, live telemetry, and Mini-HUD.
 
 ### Install & Run
 
@@ -109,23 +141,23 @@ npm run desktop:dev
 npm start
 ```
 
-### Build Windows Installers Locally
+### Build Installers Locally
 
 ```bash
 npm run desktop:build
 ```
 
-Both `SysLoom-Setup-*.exe` and `SysLoom-Portable-*.exe` will be generated in the `release/` directory.
+Generated installers and binaries are written to the `release/` directory.
 
 ---
 
 ## CLI & Export Commands
 
 ```bash
-# Launch Electron desktop app
+# Launch Electron desktop app (includes Mini-HUD Ctrl+Shift+S and Live System Tray)
 npm run desktop:dev
 
-# Build Windows NSIS installer (.exe) and Portable executable
+# Build desktop installer(s) locally
 npm run desktop:build
 
 # Start unified server (Web UI + API + live SSE telemetry + auto-open browser)
@@ -142,6 +174,9 @@ npm run export:csv
 npm run export:json
 npm run export:md
 
+# Export to an explicit file path (ideal for scripts & scheduled tasks)
+node bin/sysloom.js --export json --out C:\Reports\sysloom-inventory.json
+
 # Hot-reload development mode (in two separate terminals)
 npm run dev:api   # Express backend at http://127.0.0.1:3000
 npm run dev:web   # Vite frontend at http://localhost:5173 (proxied to /api)
@@ -154,14 +189,21 @@ npm run dev:web   # Vite frontend at http://localhost:5173 (proxied to /api)
 ```text
 SysLoom/
 ├── bin/
-│   └── sysloom.js                 # Unified entry point (--web, --cli, --export)
+│   └── sysloom.js                 # Unified entry point (--web, --cli, --export, --out)
 ├── build/
 │   └── icon.png                   # Desktop & System Tray application icon
 ├── cli/
 │   └── menu.js                    # Interactive console menu
 ├── desktop/
-│   ├── main.js                    # Electron main process (native window, System Tray, embedded server)
+│   ├── main.js                    # Electron main process (window, Mini-HUD Ctrl+Shift+S, Live Tray, embedded server)
 │   └── preload.js                 # Secure contextBridge preload script
+├── docs/
+│   ├── index.html                 # GitHub Pages landing site (sober Light/Dark UI)
+│   ├── styles.css                 # Landing site styles
+│   ├── FOR-IT-ADMINS.md           # Enterprise/IT deployment, CLI automation & security guide
+│   ├── media/                     # README banner & animated demo GIF
+│   ├── readme/                    # Translated READMEs (pt-BR, zh-CN, fr, de)
+│   └── screenshots/               # Dashboard & Storage Analyzer screenshots
 ├── server/
 │   ├── index.js                   # Express server (REST API, SSE, static UI, JSON 404 handler)
 │   ├── routes/
@@ -176,15 +218,16 @@ SysLoom/
 │       ├── diskAnalyzerService.js # Large files scanner and safe Explorer reveal service
 │       ├── driversService.js      # WMI driver audit, Winget upgrades, and Windows tool shortcuts
 │       ├── healthService.js       # 0-100 Health Score engine and historical snapshot storage
+│       ├── doctorService.js       # 1-Click PC Doctor audit & safe fix engine (Before vs. After)
 │       ├── reportService.js       # Printable PDF/HTML, CSV, JSON, and Markdown report generator
 │       └── updateService.js       # GitHub Releases version check service
 └── web/                           # React 18 + Vite frontend (Sober Light & Dark · EN/ES)
     └── src/
-        ├── components/            # Sidebar layout, DonutGauge, LiveChart, Skeletons, Modals
+        ├── components/            # Sidebar layout, Mini-HUD, DonutGauge, LiveChart, Skeletons, Modals
         ├── hooks/                 # useApiData, useLiveMetrics (EventSource SSE)
         ├── i18n/
         │   └── LanguageContext.jsx # Live English / Spanish translation context
-        ├── pages/                 # Dashboard, HardwareDetail, LiveMonitor, Programs, Drivers, Startup, Cleaner, Health
+        ├── pages/                 # Dashboard, Doctor, HardwareDetail, LiveMonitor, Programs, Drivers, Startup, Cleaner, Health
         └── styles/theme.css       # Sober technical Light & Dark design tokens
 ```
 
@@ -208,6 +251,8 @@ SysLoom/
 | `GET` | `/api/cleaner/large-files` | Scans drives/user directories for the largest files |
 | `POST` | `/api/cleaner/reveal` | Safely reveals a validated scanned file in the native file explorer |
 | `GET` / `POST` | `/api/drivers` · `/drivers/updates` · `/drivers/upgrade` · `/drivers/open-tool` | WMI driver audit, Winget upgrades, and Windows system tool launchers |
+| `GET` | `/api/doctor/audit` | Runs the 1-Click PC Doctor audit and returns actionable safe fixes with baseline metrics |
+| `POST` | `/api/doctor/fix` | Executes selected allowlisted PC Doctor fixes and returns a Before vs. After comparison |
 | `GET` / `POST` / `DELETE` | `/api/health-check` · `/api/snapshots` | Health Score computation and historical snapshot management |
 | `GET` | `/api/report?format=pdf\|csv\|json\|md` | Generates a printable PDF or downloadable technical report |
 
@@ -219,7 +264,7 @@ SysLoom/
 
 - **Local-Only by Default (`127.0.0.1`):** The embedded server binds exclusively to localhost and is never exposed to your network unless you explicitly set `HOST=0.0.0.0`.
 - **Zero Telemetry & Zero Tracking:** All hardware inspection, process metrics, and snapshots remain strictly on your device. No analytics or diagnostic data ever leaves your machine.
-- **Allowlisted Paths & Opaque Server IDs:** Program uninstallation, storage cleaning, large-file explorer reveal, startup toggling, and Winget upgrades all operate on **opaque IDs and server-side allowlists**—never arbitrary file paths or shell commands passed from the UI.
+- **Allowlisted Paths & Opaque Server IDs:** Program uninstallation, storage cleaning, PC Doctor fixes, large-file explorer reveal, startup toggling, and Winget upgrades all operate on **opaque IDs and server-side allowlists**—never arbitrary file paths or shell commands passed from the UI.
 - **Critical Process Protection:** Essential kernel, OS, and SysLoom processes are automatically blocked from termination, and every destructive or state-changing action requires explicit user confirmation.
 
 ---
@@ -234,6 +279,6 @@ That early project marked an important personal milestone and foundational learn
 
 ## Contributing & License
 
-Contributions, bug reports, and feature ideas are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request, and check [CHANGELOG.md](./CHANGELOG.md) for release history.
+Contributions, bug reports, translations, and feature ideas are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request, and check [CHANGELOG.md](./CHANGELOG.md) for release history.
 
 Released under the **[MIT License](./LICENSE)**.

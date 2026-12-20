@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SysLoom — Local PC Diagnostics, Live Telemetry &amp; Maintenance Suite</title>
+    <meta
+      name="description"
+      content="Open-source, 100% local PC diagnostics suite with floating Mini-HUD (Ctrl+Shift+S), 1-Click PC Doctor, live telemetry, process and port control, and safe storage analysis."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark">SL</span>
+          <span>SysLoom</span>
+          <span class="brand-version">v2.4.0</span>
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a class="hide-sm" href="#preview">Preview</a>
+          <a class="hide-sm" href="#features">Features</a>
+          <a class="hide-sm" href="#downloads">Downloads</a>
+          <a
+            class="hide-sm"
+            href="https://github.com/Alfart18/SysLoom/blob/main/docs/FOR-IT-ADMINS.md"
+            >IT Admins</a
+          >
+          <button
+            id="themeToggle"
+            class="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+          >
+            <span id="themeIcon" aria-hidden="true">&#9790;</span>
+            <span id="themeLabel">Dark</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container">
+          <div class="hero-eyebrow">
+            Open Source &middot; MIT License &middot; 100% Local on 127.0.0.1
+          </div>
+          <h1>Local PC diagnostics and telemetry without the bloat.</h1>
+          <p class="hero-subtitle">
+            Monitor CPU, RAM, and network traffic in real time, summon the floating Mini-HUD
+            with <strong>Ctrl+Shift+S</strong>, run 1-Click PC Doctor, free occupied ports, and
+            analyze storage—all in one sober, private desktop app.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/Alfart18/SysLoom/releases/latest"
+            >
+              Download for Windows (.exe)
+            </a>
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/Alfart18/SysLoom"
+            >
+              View on GitHub
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            Setup &amp; Portable for Windows &middot; Linux (.AppImage) &middot; macOS (.dmg) &middot; Zero telemetry
+          </div>
+
+          <div class="cmd-card" role="region" aria-label="Quick install commands">
+            <div class="cmd-tabs">
+              <div class="cmd-tab-group" role="tablist">
+                <button
+                  type="button"
+                  class="cmd-tab active"
+                  data-cmd-tab="winget"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  WinGet
+                </button>
+                <button
+                  type="button"
+                  class="cmd-tab"
+                  data-cmd-tab="source"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Source (git)
+                </button>
+              </div>
+              <span id="cmdNote" class="cmd-note">Ready / pending winget-pkgs merge</span>
+            </div>
+            <div class="cmd-body">
+              <code id="cmdText">winget install Alfart18.SysLoom</code>
+              <button type="button" id="copyBtn" class="copy-btn">Copy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="preview" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Interface preview</h2>
+            <p>
+              Designed for clarity with sober Light and Dark palettes, live SSE telemetry, and
+              actionable hardware diagnostics.
+            </p>
+          </div>
+
+          <div class="preview-controls-wrap">
+            <div class="preview-controls" role="tablist" aria-label="Screenshot preview">
+              <button
+                type="button"
+                class="preview-tab active"
+                data-preview="light"
+                role="tab"
+                aria-selected="true"
+              >
+                Light Mode
+              </button>
+              <button
+                type="button"
+                class="preview-tab"
+                data-preview="dark"
+                role="tab"
+                aria-selected="false"
+              >
+                Dark Mode
+              </button>
+              <button
+                type="button"
+                class="preview-tab"
+                data-preview="storage"
+                role="tab"
+                aria-selected="false"
+              >
+                Storage Analyzer
+              </button>
+            </div>
+          </div>
+
+          <div class="preview-frame">
+            <img
+              id="previewImage"
+              src="./screenshots/dashboard-light.png"
+              alt="SysLoom Dashboard — Light Mode"
+              width="1280"
+              height="720"
+            />
+            <p id="previewCaption" class="preview-caption">
+              Light Mode — Clean technical dashboard with live SSE telemetry, health ring, and 1-click Markdown Spec Card.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Everything you need in one focused workspace</h2>
+            <p>
+              Built for developers, power users, and IT administrators who prefer fast, auditable
+              tools over noisy system utilities.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10"/><path d="M12 16v4"/></svg>
+              </div>
+              <h3>Mini-HUD <span class="kbd">Ctrl+Shift+S</span></h3>
+              <p>
+                Always-on-top compact telemetry overlay with live CPU/RAM, Top Processes, 1-click
+                Open Port release, and Copy Spec MD without restoring the main window.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <h3>1-Click PC Doctor</h3>
+              <p>
+                Guided checkup and safe, allowlisted optimization pass delivering a transparent
+                Before vs. After comparison across RAM, temp caches, and health score.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+              </div>
+              <h3>Large Files Analyzer</h3>
+              <p>
+                Reclaim space from strictly allowlisted caches (<code>%TEMP%</code>, npm, pip,
+                Yarn, Recycle Bin) and pinpoint heavy files with safe Explorer reveal.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6"/><path d="M9 13h6"/><path d="M9 17h4"/></svg>
+              </div>
+              <h3>Process &amp; Port Control</h3>
+              <p>
+                Inspect active processes with protected stop/restart controls, and free occupied
+                listening TCP/UDP dev ports (<code>3000</code>, <code>5432</code>, <code>8080</code>)
+                in a single click.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              </div>
+              <h3>Winget &amp; Driver Audit</h3>
+              <p>
+                Audit signed WMI drivers with stale-driver alerts (&gt;3 years), scan outdated
+                packages via Winget, and jump directly to Windows Update or Device Manager.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <h3>100% Local &amp; Private</h3>
+              <p>
+                Runs strictly on <code>127.0.0.1</code> with zero analytics, zero ads, and opaque
+                server-validated IDs. Nothing ever leaves your workstation.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="downloads" class="section">
+        <div class="container">
+          <div class="platforms-card">
+            <div class="section-header" style="margin-bottom: 0;">
+              <h2>Cross-platform desktop releases</h2>
+              <p>
+                Download prebuilt binaries from GitHub Releases with zero Node.js prerequisite.
+              </p>
+            </div>
+
+            <div class="platforms-grid">
+              <div class="platform-item">
+                <h3>Windows (x64)</h3>
+                <code>SysLoom-Setup-*.exe</code>
+                <code>SysLoom-Portable-*.exe</code>
+                <p>NSIS installer with silent <code>/S</code> support, or standalone portable build.</p>
+              </div>
+              <div class="platform-item">
+                <h3>Linux (x64)</h3>
+                <code>SysLoom-*.AppImage</code>
+                <p>Run <code>chmod +x</code> on the AppImage to launch with live telemetry and Mini-HUD.</p>
+              </div>
+              <div class="platform-item">
+                <h3>macOS (arm64 / x64)</h3>
+                <code>SysLoom-*.dmg</code>
+                <p>Open the disk image and drag SysLoom into your Applications folder.</p>
+              </div>
+            </div>
+
+            <div class="platforms-footer">
+              <span>
+                Managing multiple machines? Check silent install flags, SHA256 verification, and
+                scheduled CLI exports.
+              </span>
+              <a
+                class="text-link"
+                href="https://github.com/Alfart18/SysLoom/blob/main/docs/FOR-IT-ADMINS.md"
+              >
+                Read the IT Admin Guide &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>
+          &copy; 2026 SysLoom &middot; Created by
+          <a class="text-link" href="https://github.com/Alfart18">@Alfart18</a>
+        </span>
+        <div class="footer-links">
+          <a href="https://github.com/Alfart18/SysLoom/blob/main/LICENSE">MIT License</a>
+          <a href="https://github.com/Alfart18/SysLoom/blob/main/CHANGELOG.md">Changelog</a>
+          <a href="https://github.com/Alfart18/SysLoom/blob/main/docs/FOR-IT-ADMINS.md">IT Admin Guide</a>
+          <a href="https://github.com/Alfart18/SysLoom">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var themeToggle = document.getElementById('themeToggle');
+        var themeLabel = document.getElementById('themeLabel');
+        var themeIcon = document.getElementById('themeIcon');
+
+        function setTheme(theme) {
+          root.setAttribute('data-theme', theme);
+          var isDark = theme === 'dark';
+          themeLabel.textContent = isDark ? 'Light' : 'Dark';
+          themeIcon.innerHTML = isDark ? '&#9728;' : '&#9790;';
+          try {
+            localStorage.setItem('sysloom-site-theme', theme);
+          } catch (e) {}
+        }
+
+        var saved = null;
+        try {
+          saved = localStorage.getItem('sysloom-site-theme');
+        } catch (e) {}
+        if (saved === 'dark' || saved === 'light') {
+          setTheme(saved);
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          setTheme('dark');
+        }
+
+        themeToggle.addEventListener('click', function () {
+          setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+        });
+
+        var commands = {
+          winget: {
+            text: 'winget install Alfart18.SysLoom',
+            note: 'Ready / pending winget-pkgs merge'
+          },
+          source: {
+            text: 'git clone https://github.com/Alfart18/SysLoom.git && cd SysLoom && npm run install:all && npm run desktop:dev',
+            note: 'Requires Node.js 18+'
+          }
+        };
+
+        var cmdText = document.getElementById('cmdText');
+        var cmdNote = document.getElementById('cmdNote');
+        var cmdTabs = document.querySelectorAll('[data-cmd-tab]');
+        var copyBtn = document.getElementById('copyBtn');
+
+        cmdTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var key = tab.getAttribute('data-cmd-tab');
+            cmdTabs.forEach(function (t) {
+              var active = t === tab;
+              t.classList.toggle('active', active);
+              t.setAttribute('aria-selected', String(active));
+            });
+            cmdText.textContent = commands[key].text;
+            cmdNote.textContent = commands[key].note;
+            copyBtn.textContent = 'Copy';
+          });
+        });
+
+        copyBtn.addEventListener('click', function () {
+          var value = cmdText.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(value).then(function () {
+              copyBtn.textContent = 'Copied';
+              setTimeout(function () {
+                copyBtn.textContent = 'Copy';
+              }, 1600);
+            });
+          } else {
+            var textarea = document.createElement('textarea');
+            textarea.value = value;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            copyBtn.textContent = 'Copied';
+            setTimeout(function () {
+              copyBtn.textContent = 'Copy';
+            }, 1600);
+          }
+        });
+
+        var previews = {
+          light: {
+            src: './screenshots/dashboard-light.png',
+            alt: 'SysLoom Dashboard — Light Mode',
+            caption: 'Light Mode — Clean technical dashboard with live SSE telemetry, health ring, and 1-click Markdown Spec Card.'
+          },
+          dark: {
+            src: './screenshots/dashboard-dark.png',
+            alt: 'SysLoom Dashboard — Dark Mode',
+            caption: 'Dark Mode — High-contrast telemetry interface designed for long sessions and low-light environments.'
+          },
+          storage: {
+            src: './screenshots/storage-analyzer.png',
+            alt: 'SysLoom Safe Cleaner & Large Files Analyzer',
+            caption: 'Storage Suite — Allowlisted Safe Cleaner paired with the Large Files Analyzer.'
+          }
+        };
+
+        var previewImage = document.getElementById('previewImage');
+        var previewCaption = document.getElementById('previewCaption');
+        var previewTabs = document.querySelectorAll('[data-preview]');
+
+        previewTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var key = tab.getAttribute('data-preview');
+            var info = previews[key];
+            if (!info) return;
+            previewTabs.forEach(function (t) {
+              var active = t === tab;
+              t.classList.toggle('active', active);
+              t.setAttribute('aria-selected', String(active));
+            });
+            previewImage.src = info.src;
+            previewImage.alt = info.alt;
+            previewCaption.textContent = info.caption;
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
