@@ -108,6 +108,9 @@ const SECURITY_TEXT = {
     kpiSignature: 'Antigüedad de Firmas',
     kpiDaysAgo: (days) => (days === 0 ? 'Hoy' : `Hace ${days} día(s)`),
     kpiSigVersion: (ver) => (ver ? `Versión ${ver}` : 'Versión N/D'),
+    kpiSigFresh: 'Al día',
+    kpiSigAging: 'Por revisar',
+    kpiSigOutdated: 'Desactualizada',
     kpiSigUnknown: 'Sin datos',
     gradeMap: {
       Excelente: 'Excelente',
@@ -207,6 +210,9 @@ const SECURITY_TEXT = {
     kpiSignature: 'Signature Age',
     kpiDaysAgo: (days) => (days === 0 ? 'Today' : `${days} day(s) ago`),
     kpiSigVersion: (ver) => (ver ? `Version ${ver}` : 'Version N/A'),
+    kpiSigFresh: 'Up to date',
+    kpiSigAging: 'Aging',
+    kpiSigOutdated: 'Outdated',
     kpiSigUnknown: 'No data',
     gradeMap: {
       Excelente: 'Excellent',
@@ -750,7 +756,13 @@ export default function SecurityCenter() {
               </div>
               <div className="doctor-kpi-foot">
                 <span className={`pill ${sigTone}`}>
-                  {sigAgeDays !== null ? copy.kpiDaysAgo(sigAgeDays) : copy.kpiSigUnknown}
+                  {sigAgeDays === null
+                    ? copy.kpiSigUnknown
+                    : sigAgeDays <= 3
+                      ? copy.kpiSigFresh
+                      : sigAgeDays <= 7
+                        ? copy.kpiSigAging
+                        : copy.kpiSigOutdated}
                 </span>
                 <span className="kpi-meta tabular">
                   {copy.kpiSigVersion(defender?.signatureVersion)}
