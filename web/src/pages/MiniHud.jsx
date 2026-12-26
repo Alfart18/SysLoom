@@ -185,6 +185,24 @@ export default function MiniHud({ live, theme, onToggleTheme }) {
     }
   };
 
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key !== 'Escape') return;
+      if (confirmPid !== null) {
+        if (confirmTimerRef.current) clearTimeout(confirmTimerRef.current);
+        setConfirmPid(null);
+        return;
+      }
+      if (canHideHud) {
+        window.sysloomDesktop.hideHud();
+      } else {
+        navigate('/');
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [confirmPid, canHideHud, navigate]);
+
   const handleKillPort = async (portItem) => {
     if (!portItem?.pid || busyPid) return;
 

@@ -363,8 +363,8 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
                   navigate('/hud');
                 }
               }}
-              title={t.layout.nav.miniHud}
-              aria-label={t.layout.nav.miniHud}
+              title={`${t.layout.nav.miniHud} (Ctrl+Shift+S)`}
+              aria-label={`${t.layout.nav.miniHud} (Ctrl+Shift+S)`}
             >
               <AppWindow size={14} />
               <span className="topbar-hud-label">{t.layout.nav.miniHud}</span>
