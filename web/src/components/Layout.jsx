@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -37,10 +37,23 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
   const [search, setSearch] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [appVersion, setAppVersion] = useState('2.3.0');
+  const [appVersion, setAppVersion] = useState('2.5.1');
   const [updateInfo, setUpdateInfo] = useState(null);
   const [updateDismissed, setUpdateDismissed] = useState(false);
+  const searchInputRef = useRef(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        searchInputRef.current?.focus();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -312,8 +325,9 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
               <div className="global-search-input-wrap">
                 <Search size={15} color="var(--text-muted)" />
                 <input
+                  ref={searchInputRef}
                   type="text"
-                  placeholder={t.layout.searchPlaceholder}
+                  placeholder={`${t.layout.searchPlaceholder} (Ctrl+K)`}
                   value={search}
                   onFocus={() => setSearchOpen(true)}
                   onBlur={() => setTimeout(() => setSearchOpen(false), 160)}
@@ -324,6 +338,9 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && matches.length > 0) {
                       handleSelectResult(matches[0].to);
+                    } else if (e.key === 'Escape') {
+                      setSearchOpen(false);
+                      e.currentTarget.blur();
                     }
                   }}
                 />
