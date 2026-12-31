@@ -49,11 +49,19 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
         event.preventDefault();
         searchInputRef.current?.focus();
         setSearchOpen(true);
+        return;
+      }
+      const tag = event.target?.tagName;
+      const isEditable =
+        tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || event.target?.isContentEditable;
+      if (!isEditable && event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === 't') {
+        event.preventDefault();
+        onToggleTheme?.();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [onToggleTheme]);
 
   useEffect(() => {
     let active = true;
@@ -402,7 +410,7 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
               type="button"
               className="theme-toggle"
               onClick={onToggleTheme}
-              title={theme === 'light' ? t.layout.themeToDark : t.layout.themeToLight}
+              title={`${theme === 'light' ? t.layout.themeToDark : t.layout.themeToLight} (Alt+T)`}
               aria-label={t.layout.themeAria}
             >
               <span className={`theme-option ${theme === 'light' ? 'active' : ''}`}>
