@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -28,40 +28,76 @@ import {
   X,
   ArrowUpRight,
   Download,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Keyboard,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import CommandPalette from './CommandPalette';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export default function Layout({ liveConnected, theme, onToggleTheme, children }) {
+function getInitialSidebarCollapsed() {
+  try {
+    return localStorage.getItem('sysloom-sidebar-collapsed') === '1';
+  } catch {
+    return false;
+  }
+}
+
+export default function Layout({ liveConnected, liveLatest, theme, onToggleTheme, children }) {
   const { lang, toggleLang, t } = useLanguage();
-  const [search, setSearch] = useState('');
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteInitialMode, setPaletteInitialMode] = useState('list');
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(getInitialSidebarCollapsed);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [appVersion, setAppVersion] = useState('2.5.1');
+  const [appVersion, setAppVersion] = useState('2.6.0');
   const [updateInfo, setUpdateInfo] = useState(null);
   const [updateDismissed, setUpdateDismissed] = useState(false);
-  const searchInputRef = useRef(null);
   const navigate = useNavigate();
+
+  const toggleSidebar = useCallback(() => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem('sysloom-sidebar-collapsed', next ? '1' : '0');
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (event) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        searchInputRef.current?.focus();
-        setSearchOpen(true);
+        setPaletteInitialMode('list');
+        setPaletteOpen((open) => !open);
+        return;
+      }
+      if ((event.ctrlKey || event.metaKey) && !event.shiftKey && !event.altKey && event.key.toLowerCase() === 'b') {
+        event.preventDefault();
+        toggleSidebar();
         return;
       }
       const tag = event.target?.tagName;
       const isEditable =
         tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || event.target?.isContentEditable;
-      if (!isEditable && event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === 't') {
+      if (isEditable) return;
+      if (!event.ctrlKey && !event.metaKey && !event.altKey && (event.key === '/' || event.key === '?')) {
+        event.preventDefault();
+        setPaletteInitialMode(event.key === '?' ? 'shortcuts' : 'list');
+        setPaletteOpen(true);
+        return;
+      }
+      if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === 't') {
         event.preventDefault();
         onToggleTheme?.();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onToggleTheme]);
+  }, [onToggleTheme, toggleSidebar]);
 
   useEffect(() => {
     let active = true;
@@ -239,24 +275,18 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
     [navGroups]
   );
 
-  const matches = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return [];
-    return allItems
-      .filter(
-        (i) =>
-          i.label.toLowerCase().includes(q) ||
-          i.keywords.includes(q) ||
-          i.group.toLowerCase().includes(q)
-      )
-      .slice(0, 6);
-  }, [allItems, search]);
+  const openHud = useCallback(() => {
+    if (typeof window.sysloomDesktop?.showHud === 'function') {
+      window.sysloomDesktop.showHud();
+    } else {
+      navigate('/hud');
+    }
+  }, [navigate]);
 
-  const handleSelectResult = (to) => {
-    setSearch('');
-    setSearchOpen(false);
-    navigate(to);
-  };
+  const closePalette = useCallback(() => setPaletteOpen(false), []);
+  const navigateTo = useCallback((to) => navigate(to), [navigate]);
+
+  const isMac = typeof navigator !== 'undefined' && /mac/i.test(navigator.platform || '');
 
   return (
     <div className="workspace-shell">
@@ -265,15 +295,34 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
         onClick={() => setMobileOpen(false)}
       />
 
-      <aside className={`sidebar ${mobileOpen ? 'open' : ''}`}>
+      <aside className={`sidebar ${sidebarCollapsed ? 'collapsed' : ''} ${mobileOpen ? 'open' : ''}`}>
         <div className="sidebar-brand">
           <BrandLogo size={32} />
-          <div>
-            <div className="sidebar-brand-name">SysLoom</div>
-            <div className="sidebar-brand-tag">
-              {t.layout.brandTag} v{appVersion}
+          {!sidebarCollapsed && (
+            <div className="sidebar-brand-copy">
+              <div className="sidebar-brand-name">SysLoom</div>
+              <div className="sidebar-brand-tag">
+                {t.layout.brandTag} v{appVersion}
+              </div>
             </div>
-          </div>
+          )}
+          <button
+            type="button"
+            className="sidebar-collapse-btn"
+            onClick={toggleSidebar}
+            title={
+              lang === 'es'
+                ? `${sidebarCollapsed ? 'Expandir' : 'Colapsar'} barra lateral (Ctrl+B)`
+                : `${sidebarCollapsed ? 'Expand' : 'Collapse'} sidebar (Ctrl+B)`
+            }
+            aria-label={
+              lang === 'es'
+                ? `${sidebarCollapsed ? 'Expandir' : 'Colapsar'} barra lateral`
+                : `${sidebarCollapsed ? 'Expand' : 'Collapse'} sidebar`
+            }
+          >
+            {sidebarCollapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
+          </button>
           {mobileOpen && (
             <button
               type="button"
@@ -289,7 +338,11 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
         <nav aria-label={t.layout.navAria}>
           {navGroups.map((group) => (
             <div key={group.key} className="nav-group">
-              <div className="nav-group-label">{group.label}</div>
+              {!sidebarCollapsed ? (
+                <div className="nav-group-label">{group.label}</div>
+              ) : (
+                <div className="nav-group-divider" aria-hidden="true" />
+              )}
               <div className="nav-list">
                 {group.items.map(({ to, label, icon: Icon, badge }) => (
                   <NavLink
@@ -297,13 +350,14 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
                     to={to}
                     end={to === '/'}
                     onClick={() => setMobileOpen(false)}
+                    title={sidebarCollapsed ? label : undefined}
                     className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
                   >
                     <span className="nav-item-left">
                       <Icon size={16} strokeWidth={1.9} />
-                      <span>{label}</span>
+                      {!sidebarCollapsed && <span>{label}</span>}
                     </span>
-                    {badge && <span className="nav-pill-badge">{badge}</span>}
+                    {!sidebarCollapsed && badge && <span className="nav-pill-badge">{badge}</span>}
                   </NavLink>
                 ))}
               </div>
@@ -312,8 +366,8 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
         </nav>
 
         <div className="sidebar-footer">
-          <span className="tabular">SysLoom v{appVersion}</span>
-          <span>MIT OSS</span>
+          <span className="tabular">{sidebarCollapsed ? `v${appVersion}` : `SysLoom v${appVersion}`}</span>
+          {!sidebarCollapsed && <span>MIT OSS</span>}
         </div>
       </aside>
 
@@ -329,47 +383,23 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
               <Menu size={18} />
             </button>
 
-            <div className="global-search">
-              <div className="global-search-input-wrap">
-                <Search size={15} color="var(--text-muted)" />
-                <input
-                  ref={searchInputRef}
-                  type="text"
-                  placeholder={`${t.layout.searchPlaceholder} (Ctrl+K)`}
-                  value={search}
-                  onFocus={() => setSearchOpen(true)}
-                  onBlur={() => setTimeout(() => setSearchOpen(false), 160)}
-                  onChange={(e) => {
-                    setSearch(e.target.value);
-                    setSearchOpen(true);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && matches.length > 0) {
-                      handleSelectResult(matches[0].to);
-                    } else if (e.key === 'Escape') {
-                      setSearchOpen(false);
-                      e.currentTarget.blur();
-                    }
-                  }}
-                />
-              </div>
-
-              {searchOpen && matches.length > 0 && (
-                <div className="search-dropdown">
-                  {matches.map((item) => (
-                    <button
-                      key={item.to}
-                      type="button"
-                      className="search-result-item"
-                      onMouseDown={() => handleSelectResult(item.to)}
-                    >
-                      <span>{item.label}</span>
-                      <span className="search-result-sub">{item.group}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+            <button
+              type="button"
+              className="cmdk-trigger"
+              onClick={() => {
+                setPaletteInitialMode('list');
+                setPaletteOpen(true);
+              }}
+              aria-label={`${t.layout.searchPlaceholder} (Ctrl+K)`}
+              aria-haspopup="dialog"
+            >
+              <Search size={15} className="cmdk-trigger-icon" />
+              <span className="cmdk-trigger-text">{t.layout.searchPlaceholder}</span>
+              <span className="cmdk-trigger-keys">
+                <kbd className="cmdk-kbd">{isMac ? '⌘' : 'Ctrl'}</kbd>
+                <kbd className="cmdk-kbd">K</kbd>
+              </span>
+            </button>
           </div>
 
           <div className="topbar-right">
@@ -381,18 +411,25 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
             <button
               type="button"
               className="topbar-hud-btn"
-              onClick={() => {
-                if (typeof window.sysloomDesktop?.showHud === 'function') {
-                  window.sysloomDesktop.showHud();
-                } else {
-                  navigate('/hud');
-                }
-              }}
+              onClick={openHud}
               title={`${t.layout.nav.miniHud} (Ctrl+Shift+S)`}
               aria-label={`${t.layout.nav.miniHud} (Ctrl+Shift+S)`}
             >
               <AppWindow size={14} />
               <span className="topbar-hud-label">{t.layout.nav.miniHud}</span>
+            </button>
+
+            <button
+              type="button"
+              className="topbar-icon-btn"
+              onClick={() => {
+                setPaletteInitialMode('shortcuts');
+                setPaletteOpen(true);
+              }}
+              title={lang === 'es' ? 'Atajos de teclado (?)' : 'Keyboard shortcuts (?)'}
+              aria-label={lang === 'es' ? 'Atajos de teclado' : 'Keyboard shortcuts'}
+            >
+              <Keyboard size={14} />
             </button>
 
             <button
@@ -467,6 +504,24 @@ export default function Layout({ liveConnected, theme, onToggleTheme, children }
           {children}
         </main>
       </div>
+
+      <CommandPalette
+        open={paletteOpen}
+        initialMode={paletteInitialMode}
+        onClose={closePalette}
+        lang={lang}
+        theme={theme}
+        sidebarCollapsed={sidebarCollapsed}
+        pages={allItems}
+        version={appVersion}
+        liveLatest={liveLatest}
+        liveConnected={liveConnected}
+        onNavigate={navigateTo}
+        onToggleTheme={onToggleTheme}
+        onToggleSidebar={toggleSidebar}
+        onToggleLang={toggleLang}
+        onOpenHud={openHud}
+      />
     </div>
   );
 }

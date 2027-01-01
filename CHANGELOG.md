@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [2.6.0] - 2026-12-31
+
+### Added
+- **Global Command Palette (`Ctrl+K` / `/` / `?`) (`CommandPalette.jsx`):** Spotlight/Linear-style keyboard-first launcher with accent-insensitive fuzzy matching, highlighted match characters, recent items history (`localStorage`), live CPU/RAM status footer, and 13 instant system actions (toggle Light/Dark theme, collapse/expand sidebar, switch EN/ES language, copy Markdown Spec Card, open Mini-HUD, launch PC Doctor, export PDF/CSV/JSON reports, open Windows Security, check GitHub Releases for updates, open GitHub repo, and view Keyboard Shortcuts sheet).
+- **Keyboard Shortcuts Cheat Sheet (`?`):** Pressing `?` outside text inputs (or clicking the topbar keyboard icon) opens the complete shortcuts overlay immediately.
+- **Collapsible Compact Rail Sidebar (`Ctrl+B`):** Toggle between the full architectural sidebar (`248 px`) and a distraction-free `68 px` icon rail with persistent state and hover tooltips.
+- **Executive Quick-Launch Cockpit Strip (`Dashboard.jsx`):** Added a 4-card priority quick-access bar on the Dashboard for **PC Doctor**, **Security Center**, **Storage & Large Files**, and **Processes & Ports** (with live process count).
+
 ## [2.5.1] - 2026-12-19
 
 ### Fixed
@@ -84,6 +92,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Live Telemetry & 12 Diagnostic Modules:** Added real-time Server-Sent Events (`/api/live`) and cached diagnostics for CPU, RAM, Storage, Motherboard, GPU, BIOS/UEFI, USB, OS, Network, and Wi-Fi.
 - **System Maintenance Suite:** Added Process & Open Port control, Installed Programs & Dev Runtimes manager, WMI Driver audit with Winget updates, Startup App manager, allowlisted Safe Storage Cleaner, 0–100 Health Score with comparable Snapshots, multi-format reports (PDF, CSV, JSON, Markdown), and an interactive CLI.
 
+[2.6.0]: https://github.com/Alfart18/SysLoom/compare/v2.5.1...v2.6.0
+[2.5.1]: https://github.com/Alfart18/SysLoom/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/Alfart18/SysLoom/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/Alfart18/SysLoom/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/Alfart18/SysLoom/compare/v2.2.0...v2.3.0

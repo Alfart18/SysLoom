@@ -1,6 +1,6 @@
 [package]
 name = "sysloom-lite"
-version = "2.5.1"
+version = "2.6.0"
 description = "SysLoom Native Lite Shell (Rust + Tauri v2 + WebView2)"
 authors = ["Arnold Alfaro (Alfart18)"]
 license = "MIT"

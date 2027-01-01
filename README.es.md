@@ -25,9 +25,9 @@
 ## Míralo en acción
 
 <p align="center">
-  <img src="docs/media/demo-en.gif" alt="Demo de SysLoom v2.5.0" width="100%">
+  <img src="docs/media/demo-en.gif" alt="Demo de SysLoom v2.6.0" width="100%">
   <br />
-  <sub><strong>SysLoom v2.5.0</strong> — Telemetría en vivo, Mini-HUD flotante (<code>Ctrl+Shift+S</code>), PC Doctor en 1 clic, Centro de Seguridad y Analizador de Almacenamiento</sub>
+  <sub><strong>SysLoom v2.6.0</strong> — Paleta de Comandos (<code>Ctrl+K</code>), Barra Lateral Colapsable (<code>Ctrl+B</code>), Mini-HUD flotante (<code>Ctrl+Shift+S</code>), PC Doctor en 1 clic, Centro de Seguridad y Analizador de Almacenamiento</sub>
 </p>
 
 <p align="center">
@@ -50,21 +50,27 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2" align="center">
+    <td width="50%" align="center">
       <img src="docs/screenshots/security-center.png" alt="Centro de Seguridad de SysLoom — Windows Defender, Inspector de Firmas y Puertos Expuestos" width="100%" />
       <br />
-      <sub><strong>Centro de Seguridad</strong> — Integración nativa con Windows Defender, inspector Authenticode y SHA-256 (consulta hash-only en VirusTotal) y auditoría de puertos expuestos</sub>
+      <sub><strong>Centro de Seguridad</strong> — Integración nativa con Windows Defender e inspector Authenticode y SHA-256</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/command-palette.png" alt="Paleta de Comandos de SysLoom (Ctrl+K) — Búsqueda Fuzzy y Acciones Instantáneas" width="100%" />
+      <br />
+      <sub><strong>Paleta de Comandos (<code>Ctrl+K</code>)</strong> — Navegación fuzzy, 13 acciones rápidas y atajos de teclado (<code>?</code>)</sub>
     </td>
   </tr>
 </table>
 
 ---
 
-## Novedades en v2.5.0
+## Novedades en v2.6.0
 
-- **Centro de Seguridad (Integración con Windows Defender):** Estado nativo de protección en tiempo real, perfiles de firewall, frescura de firmas e historial de amenazas—además de **Escaneo Rápido** en 1 clic, **Actualización de firmas** y acceso directo a Defender, sin bloat y sin instalar un driver de kernel propio.
-- **Inspector de Firma Authenticode y SHA-256 Local:** Analiza procesos ejecutados desde carpetas escribibles por el usuario (`%TEMP%`, `Downloads`, `Public`) verificando firmas digitales y hash SHA-256 local, con **consulta a VirusTotal solo por hash** en 1 clic (nunca sube archivos).
-- **Auditoría de Puertos en Escucha Expuestos (`0.0.0.0` / `::`):** Señala servicios accesibles fuera de `127.0.0.1` para detectar exposiciones no deseadas en la red.
+- **Paleta Global de Comandos (`Ctrl+K` / `/`):** Lanzador instantáneo estilo Spotlight con búsqueda fuzzy tolerante a tildes, historial de recientes, pie con CPU/RAM en vivo y 13 acciones integradas (copiar Ficha MD, exportar PDF/CSV/JSON, alternar tema/barra lateral/idioma, buscar actualizaciones, abrir Defender y más).
+- **Barra Lateral Colapsable (`Ctrl+B`) y Panel de Atajos (`?`):** Alterna entre el sidebar completo y un riel compacto de iconos (`68 px`), o pulsa `?` en cualquier pantalla para ver todos los atajos.
+- **Franja Ejecutiva de Acceso Rápido en el Dashboard:** Tarjetas superiores de acceso inmediato a **PC Doctor**, **Centro de Seguridad**, **Espacio y Archivos Grandes** y **Procesos y Puertos**.
+- **Centro de Seguridad (v2.5.0+):** Estado nativo de **Windows Defender**, Escaneo Rápido, actualización de firmas, **inspector Authenticode y SHA-256 local** (consulta solo por hash en VirusTotal) y auditoría de **puertos expuestos (`0.0.0.0` / `::`)**.
 - **También en la Suite (v2.4.0+):** **Mini-HUD flotante (`Ctrl+Shift+S`)**, **System Tray en vivo**, **PC Doctor en 1 clic** (Antes vs. Después), compilaciones multiplataforma (`.exe`, `.AppImage`, `.dmg`), **[Guía para IT Admins](./docs/FOR-IT-ADMINS.md)** y documentación en **[GitHub Pages](https://alfart18.github.io/SysLoom/)**.
 
 ---
@@ -121,7 +127,7 @@ Comparativa objetiva y a nivel de características entre **SysLoom** y herramien
 
 No necesitas instalar Node.js ni usar la consola para utilizar la aplicación de escritorio:
 
-> **Última versión:** Descarga directamente desde **[Releases de GitHub](https://github.com/Alfart18/SysLoom/releases/latest)** (consulta [CHANGELOG.md](./CHANGELOG.md) para ver todas las novedades de v2.5.0).
+> **Última versión:** Descarga directamente desde **[Releases de GitHub](https://github.com/Alfart18/SysLoom/releases/latest)** (consulta [CHANGELOG.md](./CHANGELOG.md) para ver todas las novedades de v2.6.0).
 
 | Plataforma | Paquetes | Notas |
 | :--- | :--- | :--- |

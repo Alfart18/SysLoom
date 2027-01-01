@@ -22,6 +22,9 @@ import {
   Sparkles,
   Copy,
   Check,
+  Stethoscope,
+  Shield,
+  ArrowRight,
 } from 'lucide-react';
 import LiveChart from '../components/LiveChart';
 import DonutGauge from '../components/DonutGauge';
@@ -224,6 +227,73 @@ export default function Dashboard({ live }) {
           </div>
         </div>
       </div>
+
+      {/* Executive Quick-Launch Cockpit Strip */}
+      <section className="exec-strip" aria-label={lang === 'es' ? 'Acciones rápidas' : 'Quick actions'}>
+        <Link to="/doctor" className="exec-tile">
+          <span className="exec-tile-icon">
+            <Stethoscope size={16} strokeWidth={1.9} />
+          </span>
+          <span className="exec-tile-body">
+            <span className="exec-tile-title">PC Doctor</span>
+            <span className="exec-tile-sub">
+              {lang === 'es' ? 'Auditoría 1-clic y optimización' : '1-click audit & optimization'}
+            </span>
+          </span>
+          <ArrowRight size={14} className="exec-tile-arrow" />
+        </Link>
+
+        <Link to="/seguridad" className="exec-tile">
+          <span className="exec-tile-icon">
+            <Shield size={16} strokeWidth={1.9} />
+          </span>
+          <span className="exec-tile-body">
+            <span className="exec-tile-title">
+              {lang === 'es' ? 'Centro de Seguridad' : 'Security Center'}
+            </span>
+            <span className="exec-tile-sub">
+              {lang === 'es' ? 'Defender, firmas y SHA-256' : 'Defender, signatures & SHA-256'}
+            </span>
+          </span>
+          <ArrowRight size={14} className="exec-tile-arrow" />
+        </Link>
+
+        <Link to="/limpiador" className="exec-tile">
+          <span className="exec-tile-icon">
+            <Sparkles size={16} strokeWidth={1.9} />
+          </span>
+          <span className="exec-tile-body">
+            <span className="exec-tile-title">
+              {lang === 'es' ? 'Espacio y Archivos Grandes' : 'Storage & Large Files'}
+            </span>
+            <span className="exec-tile-sub">
+              {lang === 'es' ? 'Limpieza segura y escáner' : 'Safe cleaner & disk analyzer'}
+            </span>
+          </span>
+          <ArrowRight size={14} className="exec-tile-arrow" />
+        </Link>
+
+        <Link to="/procesos" className="exec-tile">
+          <span className="exec-tile-icon">
+            <Activity size={16} strokeWidth={1.9} />
+          </span>
+          <span className="exec-tile-body">
+            <span className="exec-tile-title">
+              {lang === 'es' ? 'Procesos y Puertos' : 'Processes & Ports'}
+            </span>
+            <span className="exec-tile-sub tabular">
+              {latest?.processes?.all
+                ? lang === 'es'
+                  ? `${latest.processes.all} procesos en vivo`
+                  : `${latest.processes.all} live processes`
+                : lang === 'es'
+                ? 'Control y puertos TCP/UDP'
+                : 'Process & TCP/UDP control'}
+            </span>
+          </span>
+          <ArrowRight size={14} className="exec-tile-arrow" />
+        </Link>
+      </section>
 
       {/* Real-time KPIs */}
       <section className="kpi-grid">

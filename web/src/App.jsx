@@ -50,7 +50,12 @@ export default function App() {
       <Route
         path="/*"
         element={
-          <Layout liveConnected={live.connected} theme={theme} onToggleTheme={toggleTheme}>
+          <Layout
+            liveConnected={live.connected}
+            liveLatest={live.latest}
+            theme={theme}
+            onToggleTheme={toggleTheme}
+          >
             <Routes>
               <Route path="/" element={<Dashboard live={live} />} />
               <Route path="/procesos" element={<LiveMonitor live={live} />} />

@@ -25,9 +25,9 @@
 ## See it in Action
 
 <p align="center">
-  <img src="docs/media/demo-en.gif" alt="SysLoom v2.5.0 Demo" width="100%">
+  <img src="docs/media/demo-en.gif" alt="SysLoom v2.6.0 Demo" width="100%">
   <br />
-  <sub><strong>SysLoom v2.5.0</strong> — Live telemetry, Floating Mini-HUD (<code>Ctrl+Shift+S</code>), 1-Click PC Doctor, Security Center, and Safe Storage Analyzer</sub>
+  <sub><strong>SysLoom v2.6.0</strong> — Command Palette (<code>Ctrl+K</code>), Collapsible Sidebar (<code>Ctrl+B</code>), Floating Mini-HUD (<code>Ctrl+Shift+S</code>), 1-Click PC Doctor, Security Center &amp; Safe Storage Analyzer</sub>
 </p>
 
 <p align="center">
@@ -50,21 +50,27 @@
     </td>
   </tr>
   <tr>
-    <td colspan="2" align="center">
+    <td width="50%" align="center">
       <img src="docs/screenshots/security-center.png" alt="SysLoom Security Center — Windows Defender, Signature Inspector & Exposed Ports Audit" width="100%" />
       <br />
-      <sub><strong>Security Center</strong> — Native Windows Defender integration, Authenticode &amp; SHA-256 inspector (hash-only VirusTotal lookup), and exposed listening ports audit</sub>
+      <sub><strong>Security Center</strong> — Native Windows Defender integration, Authenticode &amp; SHA-256 inspector</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/command-palette.png" alt="SysLoom Command Palette (Ctrl+K) — Fuzzy Search & Instant System Actions" width="100%" />
+      <br />
+      <sub><strong>Command Palette (<code>Ctrl+K</code>)</strong> — Fuzzy navigation, 13 instant system actions &amp; keyboard shortcuts (<code>?</code>)</sub>
     </td>
   </tr>
 </table>
 
 ---
 
-## What's New in v2.5.0
+## What's New in v2.6.0
 
-- **Security Center (Windows Defender Integration):** Native status for real-time protection, firewall profiles, signature freshness, and threat history—plus 1-click **Quick Scan**, **Signature Updates**, and direct Defender shortcuts with zero bloat and no custom kernel driver.
-- **Authenticode Signature & Local SHA-256 Inspector:** Inspects executables running from user-writable folders (`%TEMP%`, `Downloads`, `Public`) for publisher signatures and local SHA-256 hashes, with a 1-click **VirusTotal hash-only lookup** (never uploads files).
-- **Exposed Listening Ports Audit (`0.0.0.0` / `::`):** Flags active services bound outside `127.0.0.1` so you can spot unintended LAN/external exposure immediately.
+- **Global Command Palette (`Ctrl+K` / `/`):** Instant Spotlight-style launcher with accent-insensitive fuzzy matching, recent items memory, live CPU/RAM footer, and 13 built-in system actions (copy Spec Card, export PDF/CSV/JSON, toggle theme/sidebar/language, check updates, launch Defender, and more).
+- **Collapsible Icon-Rail Sidebar (`Ctrl+B`) & Shortcuts Sheet (`?`):** Switch between full navigation and a compact `68 px` icon rail, or press `?` anywhere for the full keyboard shortcuts reference.
+- **Executive Dashboard Cockpit Strip:** Quick-launch cards at the top of the Dashboard for **PC Doctor**, **Security Center**, **Storage & Large Files**, and **Processes & Ports**.
+- **Security Center (v2.5.0+):** Native **Windows Defender** status, Quick Scan, signature updates, **Authenticode & local SHA-256 inspector** (hash-only VirusTotal lookup), and **exposed listening ports (`0.0.0.0` / `::`)** audit.
 - **Also in the Suite (v2.4.0+):** Floating **Mini-HUD (`Ctrl+Shift+S`)**, **Live System Tray**, **1-Click PC Doctor** (Before vs. After), cross-platform desktop builds (`.exe`, `.AppImage`, `.dmg`), **[IT Admin Guide](./docs/FOR-IT-ADMINS.md)**, and **[GitHub Pages](https://alfart18.github.io/SysLoom/)** documentation.
 
 ---
@@ -121,7 +127,7 @@ A factual, feature-level overview comparing **SysLoom** against widely used comm
 
 No Node.js installation or terminal setup is required to run the desktop app:
 
-> **Latest Release:** Download directly from **[GitHub Releases](https://github.com/Alfart18/SysLoom/releases/latest)** (see [CHANGELOG.md](./CHANGELOG.md) for what's new in v2.5.0).
+> **Latest Release:** Download directly from **[GitHub Releases](https://github.com/Alfart18/SysLoom/releases/latest)** (see [CHANGELOG.md](./CHANGELOG.md) for what's new in v2.6.0).
 
 | Platform | Packages | Notes |
 | :--- | :--- | :--- |
